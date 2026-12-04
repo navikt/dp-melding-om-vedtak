@@ -8,6 +8,7 @@ import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 import java.time.LocalDate
 import java.util.UUID
+import kotlin.collections.firstOrNull
 
 private val logger = KotlinLogging.logger {}
 
@@ -69,6 +70,15 @@ class BehandlingsresultatData(
                     .firstOrNull { !it.harRett }
                     ?.fraOgMed
                     ?: throw ManglendeVirkningsdato("Fant ingen ny rettighetsperiode med harRett = false for stans av dagpenger")
+            }
+
+            Vedtak.Utfall.ENDRING -> {
+                val virkningsdatoEndring = førsteFraOgMedDatoMedOpprinnelseNy(UUID.fromString("0194881f-9428-74d5-b160-f63a4c61a23d"))
+                if (virkningsdatoEndring != null) {
+                    virkningsdatoEndring
+                } else {
+                    throw ManglendeVirkningsdato("Fant ikke virkningsdato for endring av dagpenger")
+                }
             }
         }
     }
@@ -246,6 +256,22 @@ class BehandlingsresultatData(
                     }
             }
 
+    internal fun førsteFraOgMedDatoMedOpprinnelseNy(opplysningTypeId: UUID): LocalDate? =
+        opplysningNoder
+            .values()
+            .singleOrNull {
+                it["opplysningTypeId"].asString() == opplysningTypeId.toString()
+            }?.let { opplysningNode ->
+                opplysningNode["perioder"]
+                    .values()
+                    .firstOrNull {
+                        it["opprinnelse"].asString() == "Ny"
+                    }?.let { periodeNode ->
+                        val fraOgMedNode = periodeNode.get("gyldigFraOgMed")
+                        if (fraOgMedNode == null || fraOgMedNode.isNull) null else fraOgMedNode.asDato()
+                    }
+            }
+
     fun behandlingId(): UUID = jsonNode["behandlingId"].let { UUID.fromString(it.asString()) }
 
     fun utfall(): Vedtak.Utfall {
@@ -255,6 +281,7 @@ class BehandlingsresultatData(
             "Avslag" -> Vedtak.Utfall.AVSLÅTT
             "Gjenopptak" -> Vedtak.Utfall.GJENOPPTAK
             "Stans" -> Vedtak.Utfall.STANS
+            "Endring" -> Vedtak.Utfall.ENDRING
             else -> {
                 throw UtfallIkkeStøttet(førteTil)
             }

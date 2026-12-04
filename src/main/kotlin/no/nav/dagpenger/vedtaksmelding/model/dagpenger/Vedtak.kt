@@ -47,5 +47,6 @@ data class Vedtak(
         INNVILGET,
         GJENOPPTAK,
         STANS,
+        ENDRING,
     }
 }

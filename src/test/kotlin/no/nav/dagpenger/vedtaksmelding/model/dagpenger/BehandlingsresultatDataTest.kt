@@ -77,15 +77,12 @@ class BehandlingsresultatDataTest {
     }
 
     @Test
-    fun `Skal hente ut ufall basert på førteTil`() {
+    fun `Skal hente ufall basert på førteTil`() {
         BehandlingsresultatData(tomBehandlingResulstat(førteTil = "Innvilgelse")).utfall() shouldBe Vedtak.Utfall.INNVILGET
         BehandlingsresultatData(tomBehandlingResulstat(førteTil = "Avslag")).utfall() shouldBe Vedtak.Utfall.AVSLÅTT
         BehandlingsresultatData(tomBehandlingResulstat(førteTil = "Gjenopptak")).utfall() shouldBe Vedtak.Utfall.GJENOPPTAK
         BehandlingsresultatData(tomBehandlingResulstat(førteTil = "Stans")).utfall() shouldBe Vedtak.Utfall.STANS
-
-        shouldThrow<BehandlingsresultatData.UtfallIkkeStøttet> {
-            BehandlingsresultatData(tomBehandlingResulstat(førteTil = "Endring")).utfall()
-        }
+        BehandlingsresultatData(tomBehandlingResulstat(førteTil = "Endring")).utfall() shouldBe Vedtak.Utfall.ENDRING
     }
 
     @Test

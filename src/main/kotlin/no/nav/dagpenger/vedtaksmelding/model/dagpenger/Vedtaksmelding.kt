@@ -9,6 +9,7 @@ import no.nav.dagpenger.vedtaksmelding.model.dagpenger.Vedtaksmelding.FasteBrevb
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.Vedtaksmelding.FasteBrevblokker.SPØRSMÅL
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.Vedtaksmelding.FasteBrevblokker.VEILEDNING_FRA_NAV
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagMelding
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.endring.EndringMelding
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.gjenopptak.GjenopptakMelding
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseMelding
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.stans.StansMelding
@@ -69,6 +70,7 @@ abstract class Vedtaksmelding(
                         add(kotlin.runCatching { InnvilgelseMelding(vedtak, alleBrevblokker) })
                         add(kotlin.runCatching { GjenopptakMelding(vedtak, alleBrevblokker) })
                         add(kotlin.runCatching { StansMelding(vedtak, alleBrevblokker) })
+                        add(kotlin.runCatching { EndringMelding(vedtak, alleBrevblokker) })
                     }.single { it.isSuccess }
                     .getOrThrow()
             } catch (e: Exception) {
