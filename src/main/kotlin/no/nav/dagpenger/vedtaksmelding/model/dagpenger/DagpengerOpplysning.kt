@@ -1513,6 +1513,26 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         }
     }
 
+    class EndretSatsForBarnetillegg(
+        override val verdi: Number,
+    ) : DagpengerOpplysning<Enhet.KRONER, Number>(verdi) {
+        companion object {
+            val opplysningTypeId: UUID = UUID.fromString("0194881f-9428-74d5-b160-f63a4c61a23d")
+
+            fun fra(behandlingsresultatData: BehandlingsresultatData): EndretSatsForBarnetillegg? =
+                behandlingsresultatData
+                    .perioderPenger(opplysningTypeId)
+                    .firstOrNull {
+                        it.opprinnelse == Opprinnelse.NY
+                    }?.let {
+                        EndretSatsForBarnetillegg(it.verdi)
+                    }
+        }
+
+        override val opplysningTekstId = "opplysning.endret-sats-for-barnetillegg"
+        override val enhet = Enhet.KRONER
+    }
+
     class GrunnlagErReberegnet(
         override val verdi: Boolean,
     ) : DagpengerOpplysning<Enhet.ENHETSLØS, Boolean>(verdi) {
