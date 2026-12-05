@@ -195,7 +195,6 @@ class VedtakMapper(
                 DagpengerOpplysning.MinstEllerUnder2GInntekt.fra(this)?.let { this.add(it) }
                 DagpengerOpplysning.SisteDagMedRett.fra(behandlingsresultatData)?.let { this.add(it) }
                 DagpengerOpplysning.GrunnlagErReberegnet.fra(behandlingsresultatData)?.let { this.add(it) }
-                DagpengerOpplysning.EndretSatsForBarnetillegg.fra(behandlingsresultatData)?.let { this.add(it) }
             }
 
         val deriverteOpplysninger =
