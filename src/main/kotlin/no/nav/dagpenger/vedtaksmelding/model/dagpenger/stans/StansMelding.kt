@@ -32,7 +32,7 @@ class StansMelding(
         vedtak.utfall == STANS &&
             vedtak.behandletHendelseType in setOf("MELDEKORT", "ARBEIDSSØKERPERIODE", "MANUELL", "SAMORDNING") &&
             setOfNotNull<DagpengerOpplysning.Periodisert<*, Boolean>>(
-                vedtak.finnOpplysning<DagpengerOpplysning.OppfyllerVilkåretOmTapAvArbeidstid>(),
+                vedtak.finnOpplysning<DagpengerOpplysning.OppfyllerKraveneTilTreMeldeperioderUtenTilstrekkeligTapAvArbeidstid>(),
                 vedtak.finnOpplysning<DagpengerOpplysning.OppyllerKravTilRegistrertArbeidssøker>(),
                 vedtak.finnOpplysning<DagpengerOpplysning.OppfyllerMeldeplikt>(),
                 vedtak.finnOpplysning<DagpengerOpplysning.KravTilAlder>(),
@@ -53,7 +53,7 @@ class StansMelding(
 
             return listOf(StansBrevblokker.STANS_INNLEDNING.brevblokkId) +
                 blokkerReellArbeidssøkerOgMeldeplikt() +
-                blokkerArbeidOverTerskel() +
+                blokkerArbeidOverTerskelTrePerioderPåRad() +
                 blokkerAlder() +
                 blokkerUriktigeEllerManglendeOpplysninger() +
                 fasteBrevblokkerStans
@@ -87,9 +87,11 @@ class StansMelding(
             emptyList()
         }
 
-    private fun blokkerArbeidOverTerskel(): List<String> =
-        vedtak.ikkOppfyltBlokker<DagpengerOpplysning.OppfyllerVilkåretOmTapAvArbeidstid> {
+    private fun blokkerArbeidOverTerskelTrePerioderPåRad(): List<String> =
+        if (vedtak.ikkeOppfylt<DagpengerOpplysning.OppfyllerKraveneTilTreMeldeperioderUtenTilstrekkeligTapAvArbeidstid>()) {
             listOf(STANS_ARBEID_OVER_TERSKEL.brevblokkId)
+        } else {
+            emptyList()
         }
 
     private fun blokkerAlder(): List<String> =

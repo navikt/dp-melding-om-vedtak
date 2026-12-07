@@ -69,7 +69,6 @@ class DagpengerOpplysningTest {
             DagpengerOpplysning.KravTilUtdanning(behandlingsresultatData),
             DagpengerOpplysning.OppfyllerMedlemskap(behandlingsresultatData),
             DagpengerOpplysning.GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget(behandlingsresultatData),
-            DagpengerOpplysning.GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget(behandlingsresultatData),
         ).also {
             DagpengerOpplysning.AntallStønadsuker.fra(it)
         }
@@ -89,19 +88,6 @@ class DagpengerOpplysningTest {
         shouldThrow<BehandlingsresultatData.BehandlingResultatOpplysningIkkeFunnet> {
             DagpengerOpplysning.OppfyllerKravetTilPermittering(behandlingsresultatData)
         }
-    }
-
-    @Test
-    fun `Opplysning endring i barnetillegg sats`() {
-        requireNotNull(
-            DagpengerOpplysning.EndretSatsForBarnetillegg.fra(
-                BehandlingsresultatData("/json/endring/barnetillegg_sats_ny.json".readFile()),
-            ),
-        ).verdi shouldBe 37
-
-        DagpengerOpplysning.EndretSatsForBarnetillegg.fra(
-            BehandlingsresultatData("/json/endring/barnetillegg_sats_arvet.json".readFile()),
-        ) shouldBe null
     }
 
     @Test

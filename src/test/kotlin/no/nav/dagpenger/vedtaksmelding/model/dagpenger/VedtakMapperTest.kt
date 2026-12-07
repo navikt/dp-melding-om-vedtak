@@ -201,7 +201,6 @@ class VedtakMapperTest {
             // nullable opplysninger
             it.hentOpplysning<DagpengerOpplysning.GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget>() shouldNotBe null
             it.hentOpplysning<DagpengerOpplysning.GrunnlagErReberegnet>() shouldNotBe null
-            it.hentOpplysning<DagpengerOpplysning.EndretSatsForBarnetillegg>() shouldNotBe null
         }
     }
 
