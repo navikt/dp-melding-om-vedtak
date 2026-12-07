@@ -183,7 +183,7 @@ class VedtakHtmlTest {
             requireNotNull(alleBrevblokker) { "alleBrevblokker should not be null" }
             val avslagMelding =
                 AvslagMelding(
-                    vedtak = hentVedtak("/json/avslag/avslag_resultat.json"),
+                    vedtak = hentVedtak("/json/avslag/avslag_minsteinntekt.json"),
                     alleBrevblokker = alleBrevblokker,
                 )
 
@@ -199,7 +199,7 @@ class VedtakHtmlTest {
                             UtvidetBeskrivelse(
                                 behandlingId = UUIDv7.ny(),
                                 brevblokkId = AVSLAG_MINSTEINNTEKT_DEL_1.brevblokkId,
-                                tekst = "noe saksbehandler har skrevet",
+                                tekst = "TittenTei",
                                 sistEndretTidspunkt = LocalDateTime.now(),
                                 tittel = "Dette er en tittel",
                             ),
@@ -219,7 +219,7 @@ class VedtakHtmlTest {
                     SPØRSMÅL.brevBlokkId,
                 )
 
-            htmlInnhold finnUtvidetBeskrivelseTekst AVSLAG_MINSTEINNTEKT_DEL_1.brevblokkId shouldBe "noe saksbehandler har skrevet"
+            htmlInnhold finnUtvidetBeskrivelseTekst AVSLAG_MINSTEINNTEKT_DEL_1.brevblokkId shouldBe "TittenTei"
 
             writeStringToFile(
                 filePath = "build/temp/avslag-minsteinntekt.html",

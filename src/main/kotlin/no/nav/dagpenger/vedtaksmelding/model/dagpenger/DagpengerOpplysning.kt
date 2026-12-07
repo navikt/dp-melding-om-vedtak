@@ -1516,21 +1516,27 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
     class EndretSatsForBarnetillegg(
         override val verdi: Number,
     ) : DagpengerOpplysning<Enhet.KRONER, Number>(verdi) {
+        override val opplysningTekstId = "opplysning.endret-sats-for-barnetillegg"
+        override val enhet = Enhet.KRONER
+
         companion object {
             val opplysningTypeId: UUID = UUID.fromString("0194881f-9428-74d5-b160-f63a4c61a23d")
 
-            fun fra(behandlingsresultatData: BehandlingsresultatData): EndretSatsForBarnetillegg? =
-                behandlingsresultatData
-                    .perioderPenger(opplysningTypeId)
-                    .firstOrNull {
-                        it.opprinnelse == Opprinnelse.NY
-                    }?.let {
-                        EndretSatsForBarnetillegg(it.verdi)
-                    }
+            fun fra(behandlingsresultatData: BehandlingsresultatData): EndretSatsForBarnetillegg? {
+                val periodeNyFinnes = behandlingsresultatData.periodeMedOpprinnelseNyFinnes(opplysningTypeId) ?: false
+                return if (periodeNyFinnes) {
+                    behandlingsresultatData
+                        .perioderPenger(opplysningTypeId)
+                        .first {
+                            it.opprinnelse == Opprinnelse.NY
+                        }.let {
+                            EndretSatsForBarnetillegg(it.verdi)
+                        }
+                } else {
+                    null
+                }
+            }
         }
-
-        override val opplysningTekstId = "opplysning.endret-sats-for-barnetillegg"
-        override val enhet = Enhet.KRONER
     }
 
     class GrunnlagErReberegnet(
