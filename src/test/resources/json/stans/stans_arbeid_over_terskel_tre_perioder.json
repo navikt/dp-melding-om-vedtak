@@ -1,0 +1,178 @@
+{
+  "@id": "7be4ac78-b414-453e-9b9d-b9f7c3fedba8",
+  "ident": "01010112345",
+  "basertPå": "01a1e629-cb94-74df-a3b9-9bf48c2413f8",
+  "førteTil": "Stans",
+  "opprettet": "2026-12-07T10:09:19.752374822",
+  "regelverk": "Dagpenger",
+  "@opprettet": "2026-12-07T10:09:19.88250624",
+  "automatisk": true,
+  "sistEndret": "2026-12-07T10:09:19.855799367",
+  "@event_name": "behandlingsresultat",
+  "behandletAv": [],
+  "behandlingId": "01a24fc3-c508-756c-8ea4-83605a53ec69",
+  "opplysninger": [
+    {
+      "opplysningTypeId": "0194881f-9435-72a8-b1ce-9575cbc2a762",
+      "navn": "Krav til prosentvis tap av arbeidstid",
+      "datatype": "desimaltall",
+      "perioder": [
+        {
+          "id": "019daff1-348b-77cb-b8c6-373c504797aa",
+          "opprettet": "2026-04-21T14:08:33.675576",
+          "opprinnelse": "Arvet",
+          "gyldigFraOgMed": "2026-04-06",
+          "verdi": {
+            "verdi": 50,
+            "enhet": "prosent",
+            "datatype": "desimaltall"
+          },
+          "utledetAv": {
+            "regel": {
+              "navn": "HvisSannMedResultat"
+            },
+            "opplysninger": [
+              "019daff0-fa1d-73c6-8145-dd85e492922b",
+              "019daff1-348a-7f73-8326-b6c0aea3d508"
+            ],
+            "versjon": "europe-north1-docker.pkg.dev/nais-management-233d/teamdagpenger/dp-behandling:2026.04.21-11.05-4456b40"
+          }
+        }
+      ]
+    },
+    {
+      "opplysningTypeId": "0194881f-9435-72a8-b1ce-9575cbc2a76a",
+      "navn": "Fastsatt arbeidstid per uke før tap",
+      "datatype": "desimaltall",
+      "perioder": [
+        {
+          "id": "019daff1-912a-7b62-aa03-4c8b05e4792b",
+          "opprettet": "2026-04-21T14:08:57.386606",
+          "opprinnelse": "Arvet",
+          "gyldigFraOgMed": "2026-04-06",
+          "verdi": {
+            "verdi": 37.5,
+            "enhet": "timer",
+            "datatype": "desimaltall"
+          },
+          "utledetAv": {
+            "regel": {
+              "navn": "MinstAv"
+            },
+            "opplysninger": [
+              "019dafe9-bb44-7053-8f09-7d38acbbb7a8",
+              "019daff0-fa1d-73c6-8145-dd85e4929227",
+              "019daff1-911d-7a74-9530-ae51de3d8222",
+              "019daff1-9129-7b09-9352-bfdb6ced1a96"
+            ],
+            "versjon": "europe-north1-docker.pkg.dev/nais-management-233d/teamdagpenger/dp-behandling:2026.04.21-11.05-4456b40"
+          }
+        }
+      ]
+    },
+    {
+      "opplysningTypeId": "0194881f-9442-707b-a6ee-e96c06877be1",
+      "navn": "Oppfyller kravet til å være registrert som arbeidssøker",
+      "datatype": "boolsk",
+      "perioder": [
+        {
+          "id": "019daff1-911b-7bda-a8a0-66d77a33b166",
+          "opprettet": "2026-04-21T14:08:57.371753",
+          "opprinnelse": "Arvet",
+          "gyldigFraOgMed": "2026-04-06",
+          "verdi": {
+            "verdi": true,
+            "datatype": "boolsk"
+          },
+          "utledetAv": {
+            "regel": {
+              "navn": "ErSann"
+            },
+            "opplysninger": [
+              "019daff1-911a-7757-9d64-d26ef7a3bba9"
+            ],
+            "versjon": "europe-north1-docker.pkg.dev/nais-management-233d/teamdagpenger/dp-behandling:2026.04.21-11.05-4456b40"
+          }
+        }
+      ]
+    }, {
+    "navn": "Oppfyller kravene til tre meldeperioder uten tilstrekkelig tap av arbeidstid",
+    "datatype": "boolsk",
+    "perioder": [{
+      "id": "019f5859-5f6f-76e4-a9e2-be49da7acf17",
+      "type": "Faktum",
+      "verdi": {
+        "verdi": true,
+        "datatype": "boolsk"
+      },
+      "opprettet": "2026-07-13T00:01:19.983056",
+      "utledetAv": {
+        "regel": {
+          "navn": "Utgangspunkt"
+        },
+        "versjon": "europe-north1-docker.pkg.dev/nais-management-233d/teamdagpenger/dp-behandling:2026.07.10-12.17-040b27e@sha256:2f2096eccc6fde049bd575c12c7d9541499467a1dbdcdb3da0bfd19c7ec4ee20",
+        "opplysninger": ["019e407e-5c92-7931-aa1a-ed65d22778eb"]
+      },
+      "opprinnelse": "Arvet",
+      "gyldigFraOgMed": "2026-05-19",
+      "gyldigTilOgMed": "2026-08-23"
+    }, {
+      "id": "01a03512-ee1a-705c-98ba-589cda8819cf",
+      "type": "Faktum",
+      "verdi": {
+        "verdi": true,
+        "datatype": "boolsk"
+      },
+      "opprettet": "2026-08-24T20:40:28.186261",
+      "utledetAv": {
+        "regel": {
+          "navn": "Utgangspunkt"
+        },
+        "versjon": "europe-north1-docker.pkg.dev/nais-management-233d/teamdagpenger/dp-behandling:2026.08.24-18.19-641e798@sha256:bc00a7f55356f4714c5190b1ac8fecc9751e4dcb689b7023aa232b68f28497c5",
+        "opplysninger": ["01a03512-ee17-7029-a215-a4d77e9488ac"]
+      },
+      "opprinnelse": "Arvet",
+      "gyldigFraOgMed": "2026-08-24",
+      "gyldigTilOgMed": "2026-10-04"
+    }, {
+      "id": "01a1e629-cc04-70d5-9556-bbeaeebfe780",
+      "type": "Faktum",
+      "verdi": {
+        "verdi": false,
+        "datatype": "boolsk"
+      },
+      "opprettet": "2026-11-16T22:01:01.316892",
+      "utledetAv": {
+        "regel": {
+          "navn": "Utgangspunkt"
+        },
+        "versjon": "europe-north1-docker.pkg.dev/nais-management-233d/teamdagpenger/dp-behandling:2026.08.24-18.19-641e798@sha256:bc00a7f55356f4714c5190b1ac8fecc9751e4dcb689b7023aa232b68f28497c5",
+        "opplysninger": ["01a03512-ee17-7029-a215-a4d77e9488ac"]
+      },
+      "opprinnelse": "Ny",
+      "gyldigFraOgMed": "2026-10-05"
+    }
+    ],
+    "opplysningTypeId": "019f45da-6f59-7155-bda1-e219a5f3dd89"
+  }
+  ],
+  "behandletHendelse": {
+    "id": "01a1c2a5-d306-736f-ad3a-99b034c772c0",
+    "type": "Meldekort",
+    "skjedde": "2026-12-07",
+    "datatype": "String"
+  },
+  "system_read_count": 0,
+  "behandlingskjedeId": "019e407e-5c90-79f6-bd31-cd6fc96dd26b",
+  "rettighetsperioder": [{
+    "harRett": true,
+    "fraOgMed": "2026-05-19",
+    "tilOgMed": "2026-10-04",
+    "opprinnelse": "Arvet"
+  }, {
+    "harRett": false,
+    "fraOgMed": "2026-10-05",
+    "opprinnelse": "Ny"
+  }
+  ]
+}

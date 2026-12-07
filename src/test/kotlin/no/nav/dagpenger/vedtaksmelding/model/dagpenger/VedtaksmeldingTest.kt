@@ -63,7 +63,10 @@ class VedtaksmeldingTest {
                         behandlingId = behandlingId,
                         opplysninger =
                             setOf(
-                                DagpengerOpplysning.OppfyllerVilkåretOmTapAvArbeidstid(false, listOf(Periode(false, Opprinnelse.NY))),
+                                DagpengerOpplysning.OppfyllerKraveneTilTreMeldeperioderUtenTilstrekkeligTapAvArbeidstid(
+                                    false,
+                                    listOf(Periode(false, Opprinnelse.NY)),
+                                ),
                                 DagpengerOpplysning.OppyllerKravTilRegistrertArbeidssøker(true, listOf(Periode(true, Opprinnelse.NY))),
                             ),
                         utfall = Vedtak.Utfall.STANS,

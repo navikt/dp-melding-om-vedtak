@@ -232,7 +232,7 @@ class StansDagpengerTest {
                                             ),
                                         ),
                                 ),
-                                DagpengerOpplysning.OppfyllerVilkåretOmTapAvArbeidstid(
+                                DagpengerOpplysning.OppfyllerKraveneTilTreMeldeperioderUtenTilstrekkeligTapAvArbeidstid(
                                     verdi = false,
                                     perioder =
                                         listOf(
@@ -244,7 +244,7 @@ class StansDagpengerTest {
                                         ),
                                 ),
                             ),
-                        behandletHendelseType = "ARBEIDSSØKERPERIODE",
+                        behandletHendelseType = "MELDEKORT",
                     ),
                 alleBrevblokker = emptyList(),
             )
@@ -425,7 +425,7 @@ class StansDagpengerTest {
                     automatiskBehandling = true,
                     opplysninger =
                         setOf(
-                            DagpengerOpplysning.OppfyllerVilkåretOmTapAvArbeidstid(
+                            DagpengerOpplysning.OppfyllerKraveneTilTreMeldeperioderUtenTilstrekkeligTapAvArbeidstid(
                                 verdi = false,
                                 perioder =
                                     listOf(

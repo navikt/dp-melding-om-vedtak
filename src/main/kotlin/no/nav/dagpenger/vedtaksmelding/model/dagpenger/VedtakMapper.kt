@@ -39,43 +39,29 @@ class VedtakMapper(
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.ArbeidsinntektSiste12Måneder(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.ArbeidsinntektSiste36Måneder(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.AntallGSomGisSomGrunnlagVedVerneplikt(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.AntallGSomGisSomGrunnlagVedVerneplikt(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.BruktBeregningsregelGrunnlag(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.HarBruktBeregningsregelArbeidstidSiste6Måneder(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.HarBruktBeregningsregelArbeidstidSiste6Måneder(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.HarBruktBeregningsregelArbeidstidSiste12Måneder(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.HarBruktBeregningsregelArbeidstidSiste12Måneder(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.HarBruktBeregningsregelArbeidstidSiste36Måneder(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.HarBruktBeregningsregelArbeidstidSiste36Måneder(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.UtbetaltArbeidsinntektPeriode1(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.UtbetaltArbeidsinntektPeriode2(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.UtbetaltArbeidsinntektPeriode3(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.AntallStønadsukerSomGisVedOrdinæreDagpenger(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.AntallStønadsukerSomGisVedOrdinæreDagpenger(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.AndelAvDagsatsMedBarnetilleggSomOverstigerMaksAndelAvDagpengegrunnlaget(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.AndelAvDagsatsMedBarnetilleggSomOverstigerMaksAndelAvDagpengegrunnlaget(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.AntallBarnSomGirRettTilBarnetillegg(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.AntallBarnSomGirRettTilBarnetillegg(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.BarnetilleggIKroner(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallUkerMedSanksjon(behandlingsresultatData) }
@@ -105,9 +91,7 @@ class VedtakMapper(
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.EgenandelGjenstående(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallStønadsdagerSomGjenstår(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.AntallPermitteringsdagerSomGjenstår(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.AntallPermitteringsdagerSomGjenstår(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallDagerIEnUkePermittering(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.KravTilArbeidssøker(behandlingsresultatData) }
@@ -116,28 +100,23 @@ class VedtakMapper(
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.OppfyllerKravTilArbeidssøker(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.OppfyllerKravetTilEthvertArbeid(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.OppyllerKravTilRegistrertArbeidssøker(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.OppyllerKravTilRegistrertArbeidssøker(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.ØnskerÅVæreRegistrertSomArbeidssøker(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.ØnskerÅVæreRegistrertSomArbeidssøker(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.OppfyllerMeldeplikt(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.OppfyllerKravetTilIkkeUtestengt(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.OppfyllerKravetTilOpphold(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.IkkeFulleYtelser(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.KravTilTapAvArbeidsinntektOgArbeidstid(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.KravTilTapAvArbeidsinntektOgArbeidstid(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.OppfyllerVilkåretOmTapAvArbeidstid(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.OppfyllerVilkåretOmTapAvArbeidstid(behandlingsresultatData)
+                }
+                this.leggTilHvisVerdiFinnesPåVirkningsdato {
+                    DagpengerOpplysning.OppfyllerKraveneTilTreMeldeperioderUtenTilstrekkeligTapAvArbeidstid(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.KravTilTapAvArbeidsinntekt(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.IkkeStreikEllerLockout(behandlingsresultatData) }
@@ -154,40 +133,28 @@ class VedtakMapper(
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.SkalPermitteringVurderes(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.SkalPermitteringFiskeindustriVurderes(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.SkalPermitteringFiskeindustriVurderes(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.LovfestetFritaksperiodePermittering(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.LovfestetFritaksperiodePermittering(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallPermitteringsukerFisk(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.OppfyllerKravetTilPermittering(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.OppfyllerKravetTilPermitteringFiskeindustri(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.OppfyllerKravetTilPermitteringFiskeindustri(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.KravetTilAntallUkerFørGjenopptak(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
                     DagpengerOpplysning.KravetTilAntallUkerArbeidForReberegningAvGrunnlag(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.OppfyllerKravetTilReberegningAvGrunnlag(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.OppfyllerKravetTilReberegningAvGrunnlag(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.HarGittFullstendigeOgRiktigeOpplysninger(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.HarGittFullstendigeOgRiktigeOpplysninger(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.HarGittAlleNødvendigeOpplysninger(
-                        behandlingsresultatData,
-                    )
+                    DagpengerOpplysning.HarGittAlleNødvendigeOpplysninger(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.LangDagpengeperiode(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.KortDagpengeperiode(behandlingsresultatData) }

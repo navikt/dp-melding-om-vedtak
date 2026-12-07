@@ -1253,6 +1253,23 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         )
     }
 
+    class OppfyllerKraveneTilTreMeldeperioderUtenTilstrekkeligTapAvArbeidstid(
+        override val verdi: Boolean,
+        perioder: List<Periode<Boolean>>,
+    ) : Periodisert<Enhet.ENHETSLØS, Boolean>(verdi, perioder) {
+        companion object {
+            val opplysningTypeId: UUID = UUID.fromString("019f45da-6f59-7155-bda1-e219a5f3dd89")
+        }
+
+        override val enhet: Enhet.ENHETSLØS = Enhet.ENHETSLØS
+        override val opplysningTekstId: String = "opplysning.oppfyller-krav-til-arbeid-under-terskel-tre-perioder"
+
+        constructor(behandlingsresultatData: BehandlingsresultatData) : this(
+            verdi = behandlingsresultatData.boolsk(opplysningTypeId),
+            perioder = behandlingsresultatData.perioderBoolsk(opplysningTypeId),
+        )
+    }
+
     class KravTilTapAvArbeidsinntekt(
         override val verdi: Boolean,
         perioder: List<Periode<Boolean>>,
