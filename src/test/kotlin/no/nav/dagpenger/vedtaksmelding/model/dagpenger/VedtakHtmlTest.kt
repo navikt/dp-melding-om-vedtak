@@ -21,6 +21,8 @@ import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_MINSTEINNTEKT_DEL_1
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_MINSTEINNTEKT_DEL_2
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagMelding
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.endring.EndringBrevblokker.ENDRING_AV_BARNETILLEGGET
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.endring.EndringMelding
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.gjenopptak.GjenopptakMelding
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_ARBEIDSTIDEN_DIN
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_DAGPENGEPERIODE
@@ -1283,6 +1285,48 @@ class VedtakHtmlTest {
                 )
             writeStringToFile(
                 filePath = "build/temp/stans_ikke_gitt_alle_nodvendige_opplysninger.html",
+                content =
+                htmlInnhold,
+            )
+        }
+    }
+
+    @Test
+    fun `Html av endring når sats for barnetillegg endres`() {
+        runBlocking {
+            val endringMelding =
+                EndringMelding(
+                    vedtak = hentVedtak("/json/endring/endring_sats_barnetillegg.json"),
+                    alleBrevblokker = sanityKlient.hentBrevBlokker(),
+                )
+            endringMelding.hentOpplysninger()
+            val brevBlokker = endringMelding.hentBrevBlokker()
+            val htmlInnhold =
+                HtmlConverter.toAutomatiskAvslagHtml(
+                    brevBlokker = brevBlokker,
+                    opplysninger = endringMelding.hentOpplysninger(),
+                    automatiskAvslag =
+                        AutomatiskAvslagDTO(
+                            fornavn = "Minni",
+                            etternavn = "Mus",
+                            fodselsnummer = "12345612345",
+                            sakId = "019dafe9-a736-7f5a-8e57-ce14d939caf1",
+                        ),
+                )
+
+            htmlInnhold brevblokkRekkefølgeShouldBe
+                listOf(
+                    ENDRING_AV_BARNETILLEGGET.brevblokkId,
+                    INNVILGELSE_MELD_FRA_OM_ENDRINGER.brevblokkId,
+                    RETT_TIL_Å_KLAGE.brevBlokkId,
+                    RETT_TIL_INNSYN.brevBlokkId,
+                    PERSONOPPLYSNINGER.brevBlokkId,
+                    HJELP_FRA_ANDRE.brevBlokkId,
+                    VEILEDNING_FRA_NAV.brevBlokkId,
+                    SPØRSMÅL.brevBlokkId,
+                )
+            writeStringToFile(
+                filePath = "build/temp/endring_sats_barnetillegg.html",
                 content =
                 htmlInnhold,
             )
