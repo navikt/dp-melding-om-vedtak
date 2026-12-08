@@ -375,7 +375,7 @@ class GjenopptakMelding(
 
     private fun godkjentKunDeltidssøker() = vedtak.oppfylt<DagpengerOpplysning.GodkjentKunDeltidssøker>()
 
-    private fun erInnvilgetMedVerneplikt() = vedtak.oppfylt<DagpengerOpplysning.GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget>()
+    private fun erInnvilgetMedVerneplikt() = vedtak.oppfylt<DagpengerOpplysning.BrukerHarValgtVernepliktsregler>()
 
     private fun erInnvilgetSomPermittertIFiskeindustri() = vedtak.oppfylt<DagpengerOpplysning.OppfyllerKravetTilPermitteringFiskeindustri>()
 

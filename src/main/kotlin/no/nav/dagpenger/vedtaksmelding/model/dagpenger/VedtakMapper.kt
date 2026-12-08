@@ -63,6 +63,7 @@ class VedtakMapper(
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
                     DagpengerOpplysning.AntallBarnSomGirRettTilBarnetillegg(behandlingsresultatData)
                 }
+                this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallStønadsuker(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.BarnetilleggIKroner(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallUkerMedSanksjon(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallSanksjonsdagerSomGjenstår(behandlingsresultatData) }
@@ -87,6 +88,7 @@ class VedtakMapper(
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.SvangerskapspengerDagsats(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.OppfyllerKravTilMinsteinntekt(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.PeriodeSomGisVedVerneplikt(behandlingsresultatData) }
+                this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.BrukerHarValgtVernepliktsregler(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.Egenandel(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.EgenandelGjenstående(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallStønadsdagerSomGjenstår(behandlingsresultatData) }
@@ -158,7 +160,7 @@ class VedtakMapper(
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.LangDagpengeperiode(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.KortDagpengeperiode(behandlingsresultatData) }
-                DagpengerOpplysning.AntallStønadsuker.fra(this)?.let { this.add(it) }
+
                 DagpengerOpplysning.MinstEllerUnder2GInntekt.fra(this)?.let { this.add(it) }
                 DagpengerOpplysning.SisteDagMedRett.fra(behandlingsresultatData)?.let { this.add(it) }
                 DagpengerOpplysning.GrunnlagErReberegnet.fra(behandlingsresultatData)?.let { this.add(it) }

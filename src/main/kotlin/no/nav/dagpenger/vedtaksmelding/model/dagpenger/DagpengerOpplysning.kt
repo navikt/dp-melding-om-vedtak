@@ -3,6 +3,7 @@ package no.nav.dagpenger.vedtaksmelding.model.dagpenger
 import io.github.oshai.kotlinlogging.KotlinLogging
 import no.nav.dagpenger.vedtaksmelding.model.Enhet
 import no.nav.dagpenger.vedtaksmelding.model.Opplysning
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.DagpengerOpplysning.KortDagpengeperiode
 import java.time.LocalDate
 import java.time.YearMonth
 import java.util.UUID
@@ -276,6 +277,7 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         perioder: List<Periode<Int>>,
     ) : Periodisert<Enhet.UKER, Int>(verdi, perioder) {
         companion object {
+            // TODO: Denne er ikke lenger riktig. Skal den erstattes med en annen opplysning?
             val opplysningTypeId: UUID = UUID.fromString("0194881f-943d-77a7-969c-147999f15459")
         }
 
@@ -772,40 +774,19 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         )
     }
 
-    // Denne er komplisert og settes basert på kvote. Dersom både verneplikt-kvote og dagpenger-kvote finnes,
-    // tar verneplikt-kvoten presedens.
-    // i dp-behandling: Dersom KravTilMinsteinntektId("0194881f-9413-77ce-92ec-d29700f0424c") er true,
-    // settes dagpenger kvoten til AntallStønadsukerSomGisVedOrdinæreDagpenger(vårt navn, id: "0194881f-943d-77a7-969c-147999f15459")
-    //
-    // Hos oss : Dersom grunnlagForVernepliktErGunstigst er true, settes verneplikt-kvoten til vernepliktPeriode(0194881f-9421-766c-9dc6-41fe6c9a1e01)
-    // Dersom  GrunnlagetForVernepliktErHoyereEnnDagpengeGrunnlaget er true, settes AntallStønadsuker til
-    // PeriodeSomGisVedVerneplikt ellers til AntallStønadsukerSomGisVedOrdinæreDagpenger
     class AntallStønadsuker(
         override val verdi: Int,
     ) : DagpengerOpplysning<Enhet.UKER, Int>(verdi) {
         companion object {
             val opplysningTypeId: UUID = UUID.fromString("0194881f-943d-77a7-969c-147999f15459")
-
-            fun fra(opplysninger: Set<DagpengerOpplysning<*, *>>): AntallStønadsuker? {
-                val antallStønadsuker =
-                    when (opplysninger.any { it is GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget && it.verdi }) {
-                        true -> {
-                            opplysninger.filterIsInstance<PeriodeSomGisVedVerneplikt>().singleOrNull()?.verdi
-                        }
-
-                        false -> {
-                            opplysninger
-                                .filterIsInstance<AntallStønadsukerSomGisVedOrdinæreDagpenger>()
-                                .singleOrNull()
-                                ?.verdi
-                        }
-                    }
-                return antallStønadsuker?.let { AntallStønadsuker(it) }
-            }
         }
 
         override val enhet: Enhet.UKER = Enhet.UKER
         override val opplysningTekstId: String = "opplysning.antall-stonadsuker"
+
+        constructor(behandlingsresultatData: BehandlingsresultatData) : this(
+            verdi = behandlingsresultatData.heltall(AntallStønadsuker.opplysningTypeId),
+        )
     }
 
     class OppfyllerKravTilMinsteinntekt(
@@ -825,7 +806,6 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         )
     }
 
-    // todo kan være nullable
     class GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget(
         override val verdi: Boolean,
         perioder: List<Periode<Boolean>>,
@@ -835,6 +815,23 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         }
 
         override val opplysningTekstId = "opplysning.grunnlaget-for-verneplikt-er-hoyere-enn-dagpengegrunnlaget"
+        override val enhet = Enhet.ENHETSLØS
+
+        constructor(behandlingsresultatData: BehandlingsresultatData) : this(
+            verdi = behandlingsresultatData.boolsk(opplysningTypeId),
+            perioder = behandlingsresultatData.perioderBoolsk(opplysningTypeId),
+        )
+    }
+
+    class BrukerHarValgtVernepliktsregler(
+        override val verdi: Boolean,
+        perioder: List<Periode<Boolean>>,
+    ) : Periodisert<Enhet.ENHETSLØS, Boolean>(verdi, perioder) {
+        companion object {
+            val opplysningTypeId: UUID = UUID.fromString("01a23604-6d0c-7a2d-8f35-9c1b7e4a52d1")
+        }
+
+        override val opplysningTekstId = "opplysning.bruker-har-valgt-vernepliktsregler"
         override val enhet = Enhet.ENHETSLØS
 
         constructor(behandlingsresultatData: BehandlingsresultatData) : this(
@@ -860,6 +857,7 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         )
     }
 
+    // TODO: Ikke i bruk. Kan slettes
     class PeriodeSomGisVedVerneplikt(
         override val verdi: Int,
         perioder: List<Periode<Int>>,

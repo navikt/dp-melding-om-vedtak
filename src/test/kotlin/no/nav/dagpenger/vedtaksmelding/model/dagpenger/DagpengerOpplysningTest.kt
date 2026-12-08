@@ -32,6 +32,7 @@ class DagpengerOpplysningTest {
             DagpengerOpplysning.AndelAvDagsatsMedBarnetilleggSomOverstigerMaksAndelAvDagpengegrunnlaget(
                 behandlingsresultatData,
             ),
+            DagpengerOpplysning.AntallStønadsuker(behandlingsresultatData),
             DagpengerOpplysning.BarnetilleggIKroner(behandlingsresultatData),
             DagpengerOpplysning.FørsteMånedAvOpptjeningsperiode(behandlingsresultatData),
             DagpengerOpplysning.SisteMånedAvOpptjeningsperiode(behandlingsresultatData),
@@ -69,9 +70,7 @@ class DagpengerOpplysningTest {
             DagpengerOpplysning.KravTilUtdanning(behandlingsresultatData),
             DagpengerOpplysning.OppfyllerMedlemskap(behandlingsresultatData),
             DagpengerOpplysning.GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget(behandlingsresultatData),
-        ).also {
-            DagpengerOpplysning.AntallStønadsuker.fra(it)
-        }
+        )
 
         shouldThrow<BehandlingsresultatData.BehandlingResultatOpplysningIkkeFunnet> {
             DagpengerOpplysning.OppfyllerKravetTilPermitteringFiskeindustri(behandlingsresultatData)
@@ -142,55 +141,6 @@ class DagpengerOpplysningTest {
             .AntallPermitteringsukerFisk(behandlingsresultatData)
             .verdi shouldBe
             26
-    }
-
-    @Test
-    fun `AntallStønadsuker blir satt basert på andre opplysninger`() {
-        DagpengerOpplysning.AntallStønadsuker.fra(
-            setOf<DagpengerOpplysning<*, *>>(
-                DagpengerOpplysning.GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget(
-                    true,
-                    listOf(Periode(true, Opprinnelse.NY)),
-                ),
-                DagpengerOpplysning.PeriodeSomGisVedVerneplikt(26, listOf(Periode(26, Opprinnelse.NY))),
-                DagpengerOpplysning.AntallStønadsukerSomGisVedOrdinæreDagpenger(
-                    104,
-                    listOf(Periode(104, Opprinnelse.NY)),
-                ),
-            ),
-        ) shouldBe DagpengerOpplysning.AntallStønadsuker(26)
-
-        DagpengerOpplysning.AntallStønadsuker.fra(
-            setOf<DagpengerOpplysning<*, *>>(
-                DagpengerOpplysning.PeriodeSomGisVedVerneplikt(26, listOf(Periode(26, Opprinnelse.NY))),
-                DagpengerOpplysning.AntallStønadsukerSomGisVedOrdinæreDagpenger(
-                    104,
-                    listOf(Periode(104, Opprinnelse.NY)),
-                ),
-            ),
-        ) shouldBe DagpengerOpplysning.AntallStønadsuker(104)
-    }
-
-    @Test
-    fun `AntallStønadsuker kan være null`() {
-        DagpengerOpplysning.AntallStønadsuker.fra(
-            setOf<DagpengerOpplysning<*, *>>(
-                DagpengerOpplysning.GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget(
-                    true,
-                    listOf(Periode(true, Opprinnelse.NY)),
-                ),
-                DagpengerOpplysning.AntallStønadsukerSomGisVedOrdinæreDagpenger(
-                    104,
-                    listOf(Periode(104, Opprinnelse.NY)),
-                ),
-            ),
-        ) shouldBe null
-
-        DagpengerOpplysning.AntallStønadsuker.fra(
-            setOf<DagpengerOpplysning<*, *>>(
-                DagpengerOpplysning.PeriodeSomGisVedVerneplikt(26, listOf(Periode(26, Opprinnelse.NY))),
-            ),
-        ) shouldBe null
     }
 
     @Test

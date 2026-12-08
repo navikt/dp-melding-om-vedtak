@@ -54,7 +54,7 @@ class VernepliktTest {
                     automatiskBehandling = false,
                     opplysninger =
                         setOf(
-                            DagpengerOpplysning.GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget(
+                            DagpengerOpplysning.BrukerHarValgtVernepliktsregler(
                                 true,
                                 listOf(Periode(true, Opprinnelse.NY)),
                             ),
