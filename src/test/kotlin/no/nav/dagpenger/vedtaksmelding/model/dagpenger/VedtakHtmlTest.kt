@@ -317,6 +317,7 @@ class VedtakHtmlTest {
                     INNVILGELSE_ARBEIDSFORHOLD_AVSLUTT_PERMITTERT.brevblokkId,
                     INNVILGELSE_HVA_SKJER_ETTER_PERMITTERINGEN.brevblokkId,
                     INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
+                    INNVILGELSE_BARNETILLEGG.brevblokkId,
                     INNVILGELSE_GRUNNLAG.brevblokkId,
                     INNVILGELSE_ARBEIDSTIDEN_DIN.brevblokkId,
                     INNVILGELSE_EGENANDEL.brevblokkId,

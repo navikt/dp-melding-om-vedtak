@@ -18,7 +18,7 @@ class VedtakMapperTest {
     @Test
     fun `Skal kunne hente opplysninger for permittering`() {
         val vedtak = VedtakMapper("/json/innvilgelse/innvilgelse_permittering.json".readFile()).vedtak()
-        vedtak.behandlingId shouldBe UUID.fromString("01a0ec86-754b-752e-a1c9-9a3631014177")
+        vedtak.behandlingId shouldBe UUID.fromString("01a256cd-d2a0-7283-a868-9a24bd9ca8ec")
         vedtak.utfall shouldBe Vedtak.Utfall.INNVILGET
         vedtak.also {
             it.hentOpplysning<DagpengerOpplysning.OppfyllerKravetTilPermittering>() shouldNotBe null
