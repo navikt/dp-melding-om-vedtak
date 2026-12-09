@@ -945,15 +945,16 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         )
     }
 
+    // Må være enhetsløs for å unngå formattering som uker
     class ArbeidsgiversLønnspliktPeriode1(
         override val verdi: Int,
         perioder: List<Periode<Int>>,
-    ) : Periodisert<Enhet.DAGER, Int>(verdi, perioder) {
+    ) : Periodisert<Enhet.ENHETSLØS, Int>(verdi, perioder) {
         companion object {
             val opplysningTypeId: UUID = UUID.fromString("01a25505-b989-759e-9edb-831c742f7133")
         }
 
-        override val enhet: Enhet.DAGER = Enhet.DAGER
+        override val enhet: Enhet.ENHETSLØS = Enhet.ENHETSLØS
         override val opplysningTekstId: String = "opplysning.arbeidsgivers-lonnspliktperiode-1"
 
         constructor(behandlingsresultatData: BehandlingsresultatData) : this(
