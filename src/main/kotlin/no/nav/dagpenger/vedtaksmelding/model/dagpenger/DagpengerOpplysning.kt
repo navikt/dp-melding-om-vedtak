@@ -945,6 +945,23 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         )
     }
 
+    class ArbeidsgiversLønnspliktPeriode1(
+        override val verdi: Int,
+        perioder: List<Periode<Int>>,
+    ) : Periodisert<Enhet.DAGER, Int>(verdi, perioder) {
+        companion object {
+            val opplysningTypeId: UUID = UUID.fromString("01a25505-b989-759e-9edb-831c742f7133")
+        }
+
+        override val enhet: Enhet.DAGER = Enhet.DAGER
+        override val opplysningTekstId: String = "opplysning.arbeidsgivers-lonnspliktperiode-1"
+
+        constructor(behandlingsresultatData: BehandlingsresultatData) : this(
+            verdi = behandlingsresultatData.heltall(opplysningTypeId),
+            perioder = behandlingsresultatData.perioderHeltall(opplysningTypeId),
+        )
+    }
+
     // Denne baserer seg på om oppfyllerKravetTilPermitteringFiskeindustriId ("019522b0-c722-76d4-8d7f-78f556c51f72") er true i PJ.
     // nullable
     class AntallPermitteringsukerFisk(
