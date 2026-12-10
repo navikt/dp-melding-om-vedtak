@@ -69,7 +69,6 @@ class DagpengerOpplysningTest {
             DagpengerOpplysning.KravTilAlder(behandlingsresultatData),
             DagpengerOpplysning.KravTilUtdanning(behandlingsresultatData),
             DagpengerOpplysning.OppfyllerMedlemskap(behandlingsresultatData),
-            DagpengerOpplysning.GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget(behandlingsresultatData),
         )
 
         shouldThrow<BehandlingsresultatData.BehandlingResultatOpplysningIkkeFunnet> {
@@ -322,10 +321,6 @@ class DagpengerOpplysningTest {
                         ),
                     )
             }
-        DagpengerOpplysning
-            .GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget(behandlingsresultatData)
-            .verdi shouldBe
-            true
         DagpengerOpplysning
             .SeksGangerGrunnbeløp(behandlingsresultatData)
             .verdi shouldBe

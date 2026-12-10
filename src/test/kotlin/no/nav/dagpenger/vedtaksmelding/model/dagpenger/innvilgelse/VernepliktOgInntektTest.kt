@@ -20,7 +20,7 @@ import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBr
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_STANS_ÅRSAKER
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_UTBETALING
-import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_VERNEPLIKT_GUNSTIGEST
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_VERNEPLIKT_VALGT
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_VIRKNINGSDATO_BEGRUNNELSE
 import no.nav.dagpenger.vedtaksmelding.uuid.UUIDv7
 import org.junit.jupiter.api.Test
@@ -36,7 +36,7 @@ class VernepliktOgInntektTest {
                 INNVILGELSE_DAGPENGEPERIODE_VERNEPLIKT.brevblokkId,
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
                 INNVILGELSE_GRUNNLAG_VERNEPLIKT.brevblokkId,
-                INNVILGELSE_VERNEPLIKT_GUNSTIGEST.brevblokkId,
+                INNVILGELSE_VERNEPLIKT_VALGT.brevblokkId,
                 INNVILGELSE_ARBEIDSTIDEN_DIN_VERNEPLIKT.brevblokkId,
                 INNVILGELSE_EGENANDEL.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
@@ -57,10 +57,7 @@ class VernepliktOgInntektTest {
                     opplysninger =
                         setOf(
                             DagpengerOpplysning.OppfyllerKravTilMinsteinntekt(true, listOf(Periode(true, Opprinnelse.NY))),
-                            DagpengerOpplysning.GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget(
-                                true,
-                                listOf(Periode(true, Opprinnelse.NY)),
-                            ),
+                            DagpengerOpplysning.BrukerHarValgtVernepliktsregler(true, listOf(Periode(true, Opprinnelse.NY))),
                             DagpengerOpplysning.AntallStønadsukerSomGisVedOrdinæreDagpenger(52, listOf(Periode(52, Opprinnelse.NY))),
                             DagpengerOpplysning.Egenandel(3000, listOf(Periode(3000, Opprinnelse.NY))),
                         ),

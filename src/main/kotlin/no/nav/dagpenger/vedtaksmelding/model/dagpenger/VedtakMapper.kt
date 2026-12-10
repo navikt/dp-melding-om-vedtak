@@ -64,6 +64,11 @@ class VedtakMapper(
                     DagpengerOpplysning.AntallBarnSomGirRettTilBarnetillegg(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallStønadsuker(behandlingsresultatData) }
+                this.leggTilHvisVerdiFinnesPåVirkningsdato {
+                    DagpengerOpplysning.AntallStønadsukerBasertPåMinsteinntekt(
+                        behandlingsresultatData,
+                    )
+                }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.BarnetilleggIKroner(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallUkerMedSanksjon(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallSanksjonsdagerSomGjenstår(behandlingsresultatData) }
@@ -129,9 +134,6 @@ class VedtakMapper(
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.GodkjentKunDeltidssøker(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
                     DagpengerOpplysning.ErIlagtSanksjonsperiodeVedSelvforskyldtArbeidsløshet(behandlingsresultatData)
-                }
-                this.leggTilHvisVerdiFinnesPåVirkningsdato {
-                    DagpengerOpplysning.GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget(behandlingsresultatData)
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.SkalPermitteringVurderes(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {

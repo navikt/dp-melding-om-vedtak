@@ -3,7 +3,6 @@ package no.nav.dagpenger.vedtaksmelding.model.dagpenger
 import io.github.oshai.kotlinlogging.KotlinLogging
 import no.nav.dagpenger.vedtaksmelding.model.Enhet
 import no.nav.dagpenger.vedtaksmelding.model.Opplysning
-import no.nav.dagpenger.vedtaksmelding.model.dagpenger.DagpengerOpplysning.KortDagpengeperiode
 import java.time.LocalDate
 import java.time.YearMonth
 import java.util.UUID
@@ -785,7 +784,22 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         override val opplysningTekstId: String = "opplysning.antall-stonadsuker"
 
         constructor(behandlingsresultatData: BehandlingsresultatData) : this(
-            verdi = behandlingsresultatData.heltall(AntallStønadsuker.opplysningTypeId),
+            verdi = behandlingsresultatData.heltall(opplysningTypeId),
+        )
+    }
+
+    class AntallStønadsukerBasertPåMinsteinntekt(
+        override val verdi: Int,
+    ) : DagpengerOpplysning<Enhet.UKER, Int>(verdi) {
+        companion object {
+            val opplysningTypeId: UUID = UUID.fromString("01a235df-a3f9-7d34-be3a-592f1e3d142c")
+        }
+
+        override val enhet: Enhet.UKER = Enhet.UKER
+        override val opplysningTekstId: String = "opplysning.antall-stonadsuker-minsteinntekt"
+
+        constructor(behandlingsresultatData: BehandlingsresultatData) : this(
+            verdi = behandlingsresultatData.heltall(opplysningTypeId),
         )
     }
 
@@ -798,23 +812,6 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         }
 
         override val opplysningTekstId = "opplysning.oppfyller-krav-til-minsteinntekt"
-        override val enhet = Enhet.ENHETSLØS
-
-        constructor(behandlingsresultatData: BehandlingsresultatData) : this(
-            verdi = behandlingsresultatData.boolsk(opplysningTypeId),
-            perioder = behandlingsresultatData.perioderBoolsk(opplysningTypeId),
-        )
-    }
-
-    class GrunnlagetForVernepliktErHøyereEnnDagpengegrunnlaget(
-        override val verdi: Boolean,
-        perioder: List<Periode<Boolean>>,
-    ) : Periodisert<Enhet.ENHETSLØS, Boolean>(verdi, perioder) {
-        companion object {
-            val opplysningTypeId: UUID = UUID.fromString("0194881f-9421-766c-9dc6-41fe6c9a1e05")
-        }
-
-        override val opplysningTekstId = "opplysning.grunnlaget-for-verneplikt-er-hoyere-enn-dagpengegrunnlaget"
         override val enhet = Enhet.ENHETSLØS
 
         constructor(behandlingsresultatData: BehandlingsresultatData) : this(

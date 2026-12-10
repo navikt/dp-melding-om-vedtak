@@ -39,7 +39,7 @@ enum class InnvilgelseBrevblokker(
     INNVILGELSE_SAMORDNET_FORELDREPENGER(brevblokkId = "brev.blokk.samordnet-med-foreldrepenger"),
     INNVILGELSE_SAMORDNET_SVANGERSKAPSPENGER(brevblokkId = "brev.blokk.samordnet-med-svangerskapspenger"),
     INNVILGELSE_NITTI_PROSENT_REGEL(brevblokkId = "brev.blokk.nitti-prosent-regel"),
-    INNVILGELSE_VERNEPLIKT_GUNSTIGEST(brevblokkId = "brev.blokk.verneplikt-gunstigere-enn-inntekt"),
+    INNVILGELSE_VERNEPLIKT_VALGT(brevblokkId = "brev.blokk.verneplikt-valgt"),
     INNVILGELSE_MELDEKORT_DEL_1(brevblokkId = "brev.blokk.du-maa-sende-meldekort-del-1"),
     INNVILGELSE_MELDEKORT_DEL_2(brevblokkId = "brev.blokk.du-maa-sende-meldekort-del-2"),
     INNVILGELSE_UTBETALING(brevblokkId = "brev.blokk.utbetaling"),

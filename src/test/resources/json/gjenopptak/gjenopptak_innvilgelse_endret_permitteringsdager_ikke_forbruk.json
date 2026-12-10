@@ -204,6 +204,44 @@
       ]
     },
     {
+      "opplysningTypeId": "01a25505-b989-7591-9fe2-785cf13b8c07",
+      "navn": "Beregningsperiode for dagpenger under permittering hos samme arbeidsgiver",
+      "datatype": "heltall",
+      "perioder": [
+        {
+          "id": "01a256cd-f3fc-74a9-a63c-01df319ed3c7",
+          "opprettet": "2026-12-08T18:57:47.644552",
+          "type": "Faktum",
+          "opprinnelse": "Ny",
+          "gyldigFraOgMed": "2026-11-06",
+          "verdi": {
+            "verdi": 18,
+            "enhet": "måneder",
+            "datatype": "heltall"
+          }
+        }
+      ]
+    },
+    {
+      "opplysningTypeId": "01a25505-b989-759e-9edb-831c742f7133",
+      "navn": "Arbeidsgiverperiode I: arbeidsdager med lønnsplikt etter permitteringslønnsloven § 3",
+      "datatype": "heltall",
+      "perioder": [
+        {
+          "id": "01a256cd-f3fc-74a9-a63c-01df319ed3c8",
+          "opprettet": "2026-12-08T18:57:47.644558",
+          "type": "Faktum",
+          "opprinnelse": "Ny",
+          "gyldigFraOgMed": "2026-11-06",
+          "verdi": {
+            "verdi": 15,
+            "enhet": "dager",
+            "datatype": "heltall"
+          }
+        }
+      ]
+    },
+    {
       "opplysningTypeId": "01a01e21-17ce-70c4-aac1-d25c30ecfac9",
       "navn": "Har gitt alle nødvendige opplysninger?",
       "datatype": "boolsk",
