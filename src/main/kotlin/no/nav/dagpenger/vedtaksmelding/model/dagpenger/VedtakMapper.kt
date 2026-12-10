@@ -140,6 +140,12 @@ class VedtakMapper(
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
                     DagpengerOpplysning.LovfestetFritaksperiodePermittering(behandlingsresultatData)
                 }
+                this.leggTilHvisVerdiFinnesPåVirkningsdato {
+                    DagpengerOpplysning.BeregningsperiodeForDagpengerUnderPermitteringHosSammeArbeidsgiver(behandlingsresultatData)
+                }
+                this.leggTilHvisVerdiFinnesPåVirkningsdato {
+                    DagpengerOpplysning.ArbeidsgiversLønnspliktPeriode1(behandlingsresultatData)
+                }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallPermitteringsukerFisk(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.OppfyllerKravetTilPermittering(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {

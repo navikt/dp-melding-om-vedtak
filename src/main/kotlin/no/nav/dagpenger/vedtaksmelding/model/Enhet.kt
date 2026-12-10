@@ -76,6 +76,8 @@ sealed class Enhet {
 
     data object UKER : Enhet()
 
+    data object MÅNEDER : Enhet()
+
     data object DAGER : Enhet() {
         override fun formatertVerdi(verdi: Int): String {
             val ukeVerdi = verdi.div(5)

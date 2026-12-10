@@ -926,6 +926,41 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         )
     }
 
+    class BeregningsperiodeForDagpengerUnderPermitteringHosSammeArbeidsgiver(
+        override val verdi: Int,
+        perioder: List<Periode<Int>>,
+    ) : Periodisert<Enhet.MÅNEDER, Int>(verdi, perioder) {
+        companion object {
+            val opplysningTypeId: UUID = UUID.fromString("01a25505-b989-7591-9fe2-785cf13b8c07")
+        }
+
+        override val enhet: Enhet.MÅNEDER = Enhet.MÅNEDER
+        override val opplysningTekstId: String = "opplysning.beregningsperiode-for-dp-under-perm-hos-samme-arbeidsgiver"
+
+        constructor(behandlingsresultatData: BehandlingsresultatData) : this(
+            verdi = behandlingsresultatData.heltall(opplysningTypeId),
+            perioder = behandlingsresultatData.perioderHeltall(opplysningTypeId),
+        )
+    }
+
+    // Må være enhetsløs for å unngå formattering som uker
+    class ArbeidsgiversLønnspliktPeriode1(
+        override val verdi: Int,
+        perioder: List<Periode<Int>>,
+    ) : Periodisert<Enhet.ENHETSLØS, Int>(verdi, perioder) {
+        companion object {
+            val opplysningTypeId: UUID = UUID.fromString("01a25505-b989-759e-9edb-831c742f7133")
+        }
+
+        override val enhet: Enhet.ENHETSLØS = Enhet.ENHETSLØS
+        override val opplysningTekstId: String = "opplysning.arbeidsgivers-lonnspliktperiode-1"
+
+        constructor(behandlingsresultatData: BehandlingsresultatData) : this(
+            verdi = behandlingsresultatData.heltall(opplysningTypeId),
+            perioder = behandlingsresultatData.perioderHeltall(opplysningTypeId),
+        )
+    }
+
     // Denne baserer seg på om oppfyllerKravetTilPermitteringFiskeindustriId ("019522b0-c722-76d4-8d7f-78f556c51f72") er true i PJ.
     // nullable
     class AntallPermitteringsukerFisk(

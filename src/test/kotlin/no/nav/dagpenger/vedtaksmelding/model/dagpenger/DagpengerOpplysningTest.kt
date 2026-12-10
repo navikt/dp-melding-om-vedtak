@@ -97,6 +97,11 @@ class DagpengerOpplysningTest {
         DagpengerOpplysning.LovfestetFritaksperiodePermittering(behandlingsresultatLangDagpengeperiode).verdi shouldBe 26
         DagpengerOpplysning.LangDagpengeperiode(behandlingsresultatLangDagpengeperiode).verdi shouldBe 104
         DagpengerOpplysning.TerskelFor12Måneder(behandlingsresultatLangDagpengeperiode).verdi shouldBe 273098
+        DagpengerOpplysning.ArbeidsgiversLønnspliktPeriode1(behandlingsresultatLangDagpengeperiode).verdi shouldBe 15
+        DagpengerOpplysning
+            .BeregningsperiodeForDagpengerUnderPermitteringHosSammeArbeidsgiver(
+                behandlingsresultatLangDagpengeperiode,
+            ).verdi shouldBe 18
 
         setOf(
             DagpengerOpplysning.LangDagpengeperiode(behandlingsresultatLangDagpengeperiode),
