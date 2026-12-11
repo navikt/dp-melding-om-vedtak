@@ -71,7 +71,17 @@ class VedtakMapper(
                 }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.BarnetilleggIKroner(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallUkerMedSanksjon(behandlingsresultatData) }
+                this.leggTilHvisVerdiFinnesPåVirkningsdato {
+                    DagpengerOpplysning.AntallUkerMedTidsbegrensetBortfall(
+                        behandlingsresultatData,
+                    )
+                }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.AntallSanksjonsdagerSomGjenstår(behandlingsresultatData) }
+                this.leggTilHvisVerdiFinnesPåVirkningsdato {
+                    DagpengerOpplysning.AntallDagerMedTidsbegrensetBortfallSomGjenstår(
+                        behandlingsresultatData,
+                    )
+                }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.FørsteMånedAvOpptjeningsperiode(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.SisteMånedAvOpptjeningsperiode(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.SeksGangerGrunnbeløp(behandlingsresultatData) }
@@ -135,6 +145,7 @@ class VedtakMapper(
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
                     DagpengerOpplysning.ErIlagtSanksjonsperiodeVedSelvforskyldtArbeidsløshet(behandlingsresultatData)
                 }
+                this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.ErIlagtTidsbegrensetBortfall(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.SkalPermitteringVurderes(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato {
                     DagpengerOpplysning.SkalPermitteringFiskeindustriVurderes(behandlingsresultatData)
@@ -172,6 +183,7 @@ class VedtakMapper(
                 DagpengerOpplysning.MinstEllerUnder2GInntekt.fra(this)?.let { this.add(it) }
                 DagpengerOpplysning.SisteDagMedRett.fra(behandlingsresultatData)?.let { this.add(it) }
                 DagpengerOpplysning.GrunnlagErReberegnet.fra(behandlingsresultatData)?.let { this.add(it) }
+                DagpengerOpplysning.ErIlagtNyPeriodeTidsbegrensetBortfall.fra(behandlingsresultatData)?.let { this.add(it) }
                 DagpengerOpplysning.EndretSatsForBarnetillegg.fra(behandlingsresultatData)?.let { this.add(it) }
             }
 

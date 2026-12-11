@@ -392,6 +392,23 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         )
     }
 
+    class AntallUkerMedTidsbegrensetBortfall(
+        override val verdi: Int,
+        perioder: List<Periode<Int>>,
+    ) : Periodisert<Enhet.UKER, Int>(verdi, perioder) {
+        companion object {
+            val opplysningTypeId: UUID = UUID.fromString("019e8300-20f7-7cba-b8dc-7bebfd86dcf3")
+        }
+
+        override val enhet: Enhet.UKER = Enhet.UKER
+        override val opplysningTekstId = "opplysning.antall-uker-med-tidsbegrenset-bortfall"
+
+        constructor(behandlingsresultatData: BehandlingsresultatData) : this(
+            verdi = behandlingsresultatData.heltall(opplysningTypeId),
+            perioder = behandlingsresultatData.perioderHeltall(opplysningTypeId),
+        )
+    }
+
     class AntallSanksjonsdagerSomGjenstår(
         override val verdi: Int,
         perioder: List<Periode<Int>>,
@@ -402,6 +419,23 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
 
         override val enhet: Enhet.DAGER = Enhet.DAGER
         override val opplysningTekstId: String = "opplysning.antall-sanksjonsdager-som-gjenstaar"
+
+        constructor(behandlingsresultatData: BehandlingsresultatData) : this(
+            verdi = behandlingsresultatData.heltallLast(opplysningTypeId),
+            perioder = behandlingsresultatData.perioderHeltall(opplysningTypeId),
+        )
+    }
+
+    class AntallDagerMedTidsbegrensetBortfallSomGjenstår(
+        override val verdi: Int,
+        perioder: List<Periode<Int>>,
+    ) : Periodisert<Enhet.DAGER, Int>(verdi, perioder) {
+        companion object {
+            val opplysningTypeId: UUID = UUID.fromString("019df7d6-515b-79c5-9c80-6ee2bc4b951b")
+        }
+
+        override val enhet: Enhet.DAGER = Enhet.DAGER
+        override val opplysningTekstId: String = "opplysning.antall-dager-med-tidsbegrenset-bortfall-som-gjenstaar"
 
         constructor(behandlingsresultatData: BehandlingsresultatData) : this(
             verdi = behandlingsresultatData.heltallLast(opplysningTypeId),
@@ -852,6 +886,49 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
             verdi = behandlingsresultatData.boolsk(opplysningTypeId),
             perioder = behandlingsresultatData.perioderBoolsk(opplysningTypeId),
         )
+    }
+
+    class ErIlagtTidsbegrensetBortfall(
+        override val verdi: Boolean,
+        perioder: List<Periode<Boolean>>,
+    ) : Periodisert<Enhet.ENHETSLØS, Boolean>(verdi, perioder) {
+        companion object {
+            val opplysningTypeId: UUID = UUID.fromString("019df9b1-7052-72e9-9232-547f7cb6ba60")
+        }
+
+        override val opplysningTekstId = "opplysning.er-ilagt-tidsbegrenset-bortfall"
+        override val enhet = Enhet.ENHETSLØS
+
+        constructor(behandlingsresultatData: BehandlingsresultatData) : this(
+            verdi = behandlingsresultatData.boolsk(opplysningTypeId),
+            perioder = behandlingsresultatData.perioderBoolsk(opplysningTypeId),
+        )
+    }
+
+    class ErIlagtNyPeriodeTidsbegrensetBortfall(
+        override val verdi: Boolean,
+    ) : DagpengerOpplysning<Enhet.ENHETSLØS, Boolean>(verdi) {
+        override val opplysningTekstId = "opplysning.er-ilagt-ny-periode-tidsbegrenset-bortfall"
+        override val enhet = Enhet.ENHETSLØS
+
+        companion object {
+            val opplysningTypeId: UUID = UUID.fromString("019df9b1-7052-72e9-9232-547f7cb6ba60")
+
+            fun fra(behandlingsresultatData: BehandlingsresultatData): ErIlagtNyPeriodeTidsbegrensetBortfall? {
+                val periodeNyFinnes = behandlingsresultatData.periodeMedOpprinnelseNyFinnes(opplysningTypeId) ?: false
+                return if (periodeNyFinnes) {
+                    behandlingsresultatData
+                        .perioderBoolsk(opplysningTypeId)
+                        .first {
+                            it.opprinnelse == Opprinnelse.NY
+                        }.let {
+                            ErIlagtNyPeriodeTidsbegrensetBortfall(it.verdi)
+                        }
+                } else {
+                    ErIlagtNyPeriodeTidsbegrensetBortfall(false)
+                }
+            }
+        }
     }
 
     // TODO: Ikke i bruk. Kan slettes
