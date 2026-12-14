@@ -435,7 +435,7 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         }
 
         override val enhet: Enhet.DAGER = Enhet.DAGER
-        override val opplysningTekstId: String = "opplysning.antall-dager-med-tidsbegrenset-bortfall-som-gjenstaar"
+        override val opplysningTekstId: String = "opplysning.antall-dager-tidsbegrenset-bortfall-som-gjenstaar"
 
         constructor(behandlingsresultatData: BehandlingsresultatData) : this(
             verdi = behandlingsresultatData.heltallLast(opplysningTypeId),
