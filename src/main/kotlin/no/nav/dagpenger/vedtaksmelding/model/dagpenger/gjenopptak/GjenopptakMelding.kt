@@ -26,11 +26,17 @@ import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBr
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_GJENSTAAENDE_SANKSJON_DEL_2
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_INNLEDNING_EGENANDEL
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_INNLEDNING_GJENSTAAENDE_SANKSJON
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_INNLEDNING_NY_PERIODE_TIDSBEGRENSET_BORTFALL
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_INNLEDNING_SAMME_PERIODE
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_INNLEDNING_VIDEREFØR_TIDSBEGRENSET_BORTFALL
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_INNLEDNING_VIRKNINGSDATO
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_NY_PERIODE_TIDSBEGRENSET_BORTFALL_DEL_1
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_NY_PERIODE_TIDSBEGRENSET_BORTFALL_DEL_2
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_REBEREGNING_IKKE_RETT
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_REBEREGNING_UGUNST
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_REBEREGNING_UTFØRT
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_VIDEREFØR_TIDSBEGRENSET_BORTFALL_DEL_1
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_VIDEREFØR_TIDSBEGRENSET_BORTFALL_DEL_2
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_BARNETILLEGG
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GODKJENT_LOKAL_ELLER_DELTID_ARBEIDSSØKER_DEL_1
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GODKJENT_LOKAL_ELLER_DELTID_ARBEIDSSØKER_DEL_2
@@ -92,9 +98,11 @@ class GjenopptakMelding(
                 )
             return innledningBlokker() +
                 innledningMedEllerUtenSanksjonBlokker() +
+                innledningMedEllerUtenTidsbegrensetBortfallBlokker() +
                 innledningGjenståendeEgenandel() +
                 virkningsdatoBlokker() +
                 sanksjonBlokker() +
+                tidsbegrensetBortfallBlokker() +
                 dagpengeperiodeBlokker() +
                 reberegningBlokker() +
                 beregningBlokker() +
@@ -167,6 +175,21 @@ class GjenopptakMelding(
             emptyList()
         }
 
+    private fun innledningMedEllerUtenTidsbegrensetBortfallBlokker(): List<String> =
+        if (erIlagtTidsbegrensetBortfall()) {
+            if (vedtak.finnOpplysning<DagpengerOpplysning.AntallDagerMedTidsbegrensetBortfallSomGjenstår>() != null &&
+                vedtak.finnOpplysning<DagpengerOpplysning.AntallDagerMedTidsbegrensetBortfallSomGjenstår>()!!.verdi > 0
+            ) {
+                listOf(GJENOPPTAK_INNLEDNING_VIDEREFØR_TIDSBEGRENSET_BORTFALL.brevblokkId)
+            } else if (erIlagtNyPeriodeTidsbegrensetBortfall()) {
+                listOf(GJENOPPTAK_INNLEDNING_NY_PERIODE_TIDSBEGRENSET_BORTFALL.brevblokkId)
+            } else {
+                emptyList()
+            }
+        } else {
+            emptyList()
+        }
+
     private fun virkningsdatoBlokker(): List<String> =
         when {
             erInnvilgetSomPermittert() -> listOf(INNVILGELSE_VIRKNINGSDATO_BEGRUNNELSE_PERMITTERT.brevblokkId)
@@ -185,6 +208,27 @@ class GjenopptakMelding(
                 )
             } else {
                 listOf(INNVILGELSE_SANKSJON_DEL_1.brevblokkId, INNVILGELSE_SANKSJON_DEL_2.brevblokkId)
+            }
+        } else {
+            emptyList()
+        }
+
+    private fun tidsbegrensetBortfallBlokker(): List<String> =
+        if (erIlagtTidsbegrensetBortfall()) {
+            if (vedtak.finnOpplysning<DagpengerOpplysning.AntallDagerMedTidsbegrensetBortfallSomGjenstår>() != null &&
+                vedtak.finnOpplysning<DagpengerOpplysning.AntallDagerMedTidsbegrensetBortfallSomGjenstår>()!!.verdi > 0
+            ) {
+                listOf(
+                    GJENOPPTAK_VIDEREFØR_TIDSBEGRENSET_BORTFALL_DEL_1.brevblokkId,
+                    GJENOPPTAK_VIDEREFØR_TIDSBEGRENSET_BORTFALL_DEL_2.brevblokkId,
+                )
+            } else if (erIlagtNyPeriodeTidsbegrensetBortfall()) {
+                listOf(
+                    GJENOPPTAK_NY_PERIODE_TIDSBEGRENSET_BORTFALL_DEL_1.brevblokkId,
+                    GJENOPPTAK_NY_PERIODE_TIDSBEGRENSET_BORTFALL_DEL_2.brevblokkId,
+                )
+            } else {
+                emptyList()
             }
         } else {
             emptyList()
@@ -388,4 +432,8 @@ class GjenopptakMelding(
 
     private fun erIlagtSanksjonsperiodeVedSelvforskyldtArbeidsløshet() =
         vedtak.oppfylt<DagpengerOpplysning.ErIlagtSanksjonsperiodeVedSelvforskyldtArbeidsløshet>()
+
+    private fun erIlagtTidsbegrensetBortfall() = vedtak.oppfylt<DagpengerOpplysning.ErIlagtTidsbegrensetBortfall>()
+
+    private fun erIlagtNyPeriodeTidsbegrensetBortfall() = vedtak.oppfylt<DagpengerOpplysning.ErIlagtNyPeriodeTidsbegrensetBortfall>()
 }

@@ -25,10 +25,16 @@ import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBr
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_GJENSTAAENDE_SANKSJON_DEL_2
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_INNLEDNING_EGENANDEL
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_INNLEDNING_GJENSTAAENDE_SANKSJON
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_INNLEDNING_NY_PERIODE_TIDSBEGRENSET_BORTFALL
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_INNLEDNING_SAMME_PERIODE
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_INNLEDNING_VIDEREFØR_TIDSBEGRENSET_BORTFALL
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_INNLEDNING_VIRKNINGSDATO
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_NY_PERIODE_TIDSBEGRENSET_BORTFALL_DEL_1
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_NY_PERIODE_TIDSBEGRENSET_BORTFALL_DEL_2
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_REBEREGNING_IKKE_RETT
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_REBEREGNING_UTFØRT
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_VIDEREFØR_TIDSBEGRENSET_BORTFALL_DEL_1
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.GJENOPPTAK_VIDEREFØR_TIDSBEGRENSET_BORTFALL_DEL_2
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_BARNETILLEGG
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GODKJENT_LOKAL_ELLER_DELTID_ARBEIDSSØKER_DEL_1
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GODKJENT_LOKAL_ELLER_DELTID_ARBEIDSSØKER_DEL_2
@@ -249,6 +255,117 @@ class GjenopptakOrdinæreDagpengerTest {
                             ),
                             DagpengerOpplysning.AntallUkerMedSanksjon(18, listOf(Periode(18, Opprinnelse.ARVET))),
                             DagpengerOpplysning.AntallSanksjonsdagerSomGjenstår(23, listOf(Periode(23, Opprinnelse.ARVET))),
+                        ),
+                    behandletHendelseType = "SØKNAD",
+                ),
+            alleBrevblokker = emptyList(),
+        ).brevBlokkIder() shouldBe forventedeBrevblokkIder
+    }
+
+    @Test
+    fun `Riktige brevblokker ved ny periode tidsbegrenset bortfall`() {
+        val forventedeBrevblokkIder =
+            listOf(
+                GJENOPPTAK_INNLEDNING_VIRKNINGSDATO.brevblokkId,
+                GJENOPPTAK_INNLEDNING_SAMME_PERIODE.brevblokkId,
+                GJENOPPTAK_INNLEDNING_NY_PERIODE_TIDSBEGRENSET_BORTFALL.brevblokkId,
+                INNVILGELSE_VIRKNINGSDATO_BEGRUNNELSE.brevblokkId,
+                GJENOPPTAK_NY_PERIODE_TIDSBEGRENSET_BORTFALL_DEL_1.brevblokkId,
+                GJENOPPTAK_NY_PERIODE_TIDSBEGRENSET_BORTFALL_DEL_2.brevblokkId,
+                GJENOPPTAK_DAGPENGEPERIODE.brevblokkId,
+                GJENOPPTAK_REBEREGNING_IKKE_RETT.brevblokkId,
+                GJENOPPTAK_ARBEIDSTIDEN_DIN.brevblokkId,
+                INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
+                INNVILGELSE_MELDEKORT_DEL_2.brevblokkId,
+                INNVILGELSE_UTBETALING.brevblokkId,
+                INNVILGELSE_SKATTEKORT.brevblokkId,
+                INNVILGELSE_STANS_ÅRSAKER.brevblokkId,
+                INNVILGELSE_MELD_FRA_OM_ENDRINGER.brevblokkId,
+                INNVILGELSE_KONSEKVENSER_FEILOPPLYSNING.brevblokkId,
+                RETT_TIL_Å_KLAGE.brevBlokkId,
+                RETT_TIL_INNSYN.brevBlokkId,
+                PERSONOPPLYSNINGER.brevBlokkId,
+                HJELP_FRA_ANDRE.brevBlokkId,
+                VEILEDNING_FRA_NAV.brevBlokkId,
+                SPØRSMÅL.brevBlokkId,
+            )
+        GjenopptakMelding(
+            vedtak =
+                Vedtak(
+                    behandlingId = behandlingId,
+                    utfall = Vedtak.Utfall.GJENOPPTAK,
+                    automatiskBehandling = false,
+                    opplysninger =
+                        setOf(
+                            DagpengerOpplysning.Egenandel(verdi = 3000, listOf(Periode(verdi = 3000, Opprinnelse.ARVET))),
+                            DagpengerOpplysning.EgenandelGjenstående(verdi = 0, listOf(Periode(verdi = 0, Opprinnelse.ARVET))),
+                            DagpengerOpplysning.GrunnlagErReberegnet(verdi = false),
+                            DagpengerOpplysning.AntallStønadsdagerSomGjenstår(verdi = 100, listOf(Periode(verdi = 100, Opprinnelse.ARVET))),
+                            DagpengerOpplysning.ErIlagtTidsbegrensetBortfall(verdi = true, listOf(Periode(verdi = true, Opprinnelse.NY))),
+                            DagpengerOpplysning.ErIlagtNyPeriodeTidsbegrensetBortfall(verdi = true),
+                            DagpengerOpplysning.AntallUkerMedTidsbegrensetBortfall(verdi = 12, listOf(Periode(verdi = 12, Opprinnelse.NY))),
+                        ),
+                    behandletHendelseType = "SØKNAD",
+                ),
+            alleBrevblokker = emptyList(),
+        ).brevBlokkIder() shouldBe forventedeBrevblokkIder
+    }
+
+    @Test
+    fun `Riktige brevblokker ved videreføring av periode med tidsbegrenset bortfall`() {
+        val forventedeBrevblokkIder =
+            listOf(
+                GJENOPPTAK_INNLEDNING_VIRKNINGSDATO.brevblokkId,
+                GJENOPPTAK_INNLEDNING_SAMME_PERIODE.brevblokkId,
+                GJENOPPTAK_INNLEDNING_VIDEREFØR_TIDSBEGRENSET_BORTFALL.brevblokkId,
+                INNVILGELSE_VIRKNINGSDATO_BEGRUNNELSE.brevblokkId,
+                GJENOPPTAK_VIDEREFØR_TIDSBEGRENSET_BORTFALL_DEL_1.brevblokkId,
+                GJENOPPTAK_VIDEREFØR_TIDSBEGRENSET_BORTFALL_DEL_2.brevblokkId,
+                GJENOPPTAK_DAGPENGEPERIODE.brevblokkId,
+                GJENOPPTAK_REBEREGNING_IKKE_RETT.brevblokkId,
+                GJENOPPTAK_ARBEIDSTIDEN_DIN.brevblokkId,
+                INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
+                INNVILGELSE_MELDEKORT_DEL_2.brevblokkId,
+                INNVILGELSE_UTBETALING.brevblokkId,
+                INNVILGELSE_SKATTEKORT.brevblokkId,
+                INNVILGELSE_STANS_ÅRSAKER.brevblokkId,
+                INNVILGELSE_MELD_FRA_OM_ENDRINGER.brevblokkId,
+                INNVILGELSE_KONSEKVENSER_FEILOPPLYSNING.brevblokkId,
+                RETT_TIL_Å_KLAGE.brevBlokkId,
+                RETT_TIL_INNSYN.brevBlokkId,
+                PERSONOPPLYSNINGER.brevBlokkId,
+                HJELP_FRA_ANDRE.brevBlokkId,
+                VEILEDNING_FRA_NAV.brevBlokkId,
+                SPØRSMÅL.brevBlokkId,
+            )
+        GjenopptakMelding(
+            vedtak =
+                Vedtak(
+                    behandlingId = behandlingId,
+                    utfall = Vedtak.Utfall.GJENOPPTAK,
+                    automatiskBehandling = false,
+                    opplysninger =
+                        setOf(
+                            DagpengerOpplysning.Egenandel(verdi = 3000, perioder = listOf(Periode(verdi = 3000, Opprinnelse.ARVET))),
+                            DagpengerOpplysning.EgenandelGjenstående(verdi = 0, perioder = listOf(Periode(verdi = 0, Opprinnelse.ARVET))),
+                            DagpengerOpplysning.GrunnlagErReberegnet(verdi = false),
+                            DagpengerOpplysning.AntallStønadsdagerSomGjenstår(
+                                verdi = 100,
+                                perioder = listOf(Periode(verdi = 100, Opprinnelse.ARVET)),
+                            ),
+                            DagpengerOpplysning.ErIlagtTidsbegrensetBortfall(
+                                verdi = true,
+                                perioder = listOf(Periode(verdi = true, Opprinnelse.ARVET)),
+                            ),
+                            DagpengerOpplysning.ErIlagtNyPeriodeTidsbegrensetBortfall(verdi = false),
+                            DagpengerOpplysning.AntallUkerMedTidsbegrensetBortfall(
+                                verdi = 12,
+                                perioder = listOf(Periode(verdi = 12, Opprinnelse.ARVET)),
+                            ),
+                            DagpengerOpplysning.AntallDagerMedTidsbegrensetBortfallSomGjenstår(
+                                verdi = 23,
+                                perioder = listOf(Periode(verdi = 23, Opprinnelse.ARVET)),
+                            ),
                         ),
                     behandletHendelseType = "SØKNAD",
                 ),
