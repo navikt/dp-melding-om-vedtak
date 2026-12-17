@@ -38,7 +38,8 @@ import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBr
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_BARNETILLEGG
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GODKJENT_LOKAL_ELLER_DELTID_ARBEIDSSØKER_DEL_1
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GODKJENT_LOKAL_ELLER_DELTID_ARBEIDSSØKER_DEL_2
-import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GRUNNLAG
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GRUNNLAG_DEL_1
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GRUNNLAG_DEL_2
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_KONSEKVENSER_FEILOPPLYSNING
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_MED_EGENANDEL
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_MELDEKORT_DEL_1
@@ -474,7 +475,8 @@ class GjenopptakOrdinæreDagpengerTest {
                 GJENOPPTAK_DAGPENGEPERIODE.brevblokkId,
                 GJENOPPTAK_REBEREGNING_UTFØRT.brevblokkId,
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 GJENOPPTAK_ARBEIDSTIDEN_DIN.brevblokkId,
                 GJENOPPTAK_EGENANDEL.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
@@ -522,7 +524,8 @@ class GjenopptakOrdinæreDagpengerTest {
                 GJENOPPTAK_REBEREGNING_UTFØRT.brevblokkId,
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
                 INNVILGELSE_BARNETILLEGG.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 GJENOPPTAK_ARBEIDSTIDEN_DIN.brevblokkId,
                 GJENOPPTAK_EGENANDEL.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
@@ -572,7 +575,8 @@ class GjenopptakOrdinæreDagpengerTest {
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
                 INNVILGELSE_BARNETILLEGG.brevblokkId,
                 INNVILGELSE_NITTI_PROSENT_REGEL.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 GJENOPPTAK_ARBEIDSTIDEN_DIN.brevblokkId,
                 GJENOPPTAK_EGENANDEL.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
@@ -624,7 +628,8 @@ class GjenopptakOrdinæreDagpengerTest {
                 GJENOPPTAK_REBEREGNING_UTFØRT.brevblokkId,
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
                 INNVILGELSE_SAMORDNET_PLEIEPENGER.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 GJENOPPTAK_ARBEIDSTIDEN_DIN.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_2.brevblokkId,
@@ -673,7 +678,8 @@ class GjenopptakOrdinæreDagpengerTest {
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
                 INNVILGELSE_BARNETILLEGG.brevblokkId,
                 INNVILGELSE_SAMORDNET_GENERISK.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 GJENOPPTAK_ARBEIDSTIDEN_DIN.brevblokkId,
                 GJENOPPTAK_EGENANDEL.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
@@ -726,7 +732,8 @@ class GjenopptakOrdinæreDagpengerTest {
                 INNVILGELSE_BARNETILLEGG.brevblokkId,
                 INNVILGELSE_NITTI_PROSENT_REGEL.brevblokkId,
                 INNVILGELSE_SAMORDNET_OMSORGSPENGER.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 GJENOPPTAK_ARBEIDSTIDEN_DIN.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_2.brevblokkId,

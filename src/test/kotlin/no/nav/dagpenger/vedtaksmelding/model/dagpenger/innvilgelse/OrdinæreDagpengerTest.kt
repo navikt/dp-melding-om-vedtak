@@ -19,7 +19,8 @@ import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBr
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_EGENANDEL
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GODKJENT_LOKAL_ELLER_DELTID_ARBEIDSSØKER_DEL_1
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GODKJENT_LOKAL_ELLER_DELTID_ARBEIDSSØKER_DEL_2
-import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GRUNNLAG
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GRUNNLAG_DEL_1
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_GRUNNLAG_DEL_2
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_KONSEKVENSER_FEILOPPLYSNING
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_MED_EGENANDEL
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_MELDEKORT_DEL_1
@@ -121,7 +122,8 @@ class OrdinæreDagpengerTest {
                 INNVILGELSE_DAGPENGEPERIODE_DEL_1.brevblokkId,
                 INNVILGELSE_DAGPENGEPERIODE_DEL_2.brevblokkId,
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 INNVILGELSE_ARBEIDSTIDEN_DIN.brevblokkId,
                 INNVILGELSE_EGENANDEL.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
@@ -162,7 +164,8 @@ class OrdinæreDagpengerTest {
                 INNVILGELSE_DAGPENGEPERIODE_DEL_1.brevblokkId,
                 INNVILGELSE_DAGPENGEPERIODE_DEL_2.brevblokkId,
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 INNVILGELSE_ARBEIDSTIDEN_DIN.brevblokkId,
                 INNVILGELSE_EGENANDEL.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
@@ -206,7 +209,8 @@ class OrdinæreDagpengerTest {
                 INNVILGELSE_DAGPENGEPERIODE_DEL_2.brevblokkId,
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
                 INNVILGELSE_BARNETILLEGG.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 INNVILGELSE_ARBEIDSTIDEN_DIN.brevblokkId,
                 INNVILGELSE_EGENANDEL.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
@@ -265,7 +269,8 @@ class OrdinæreDagpengerTest {
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
                 INNVILGELSE_BARNETILLEGG.brevblokkId,
                 INNVILGELSE_NITTI_PROSENT_REGEL.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 INNVILGELSE_ARBEIDSTIDEN_DIN.brevblokkId,
                 INNVILGELSE_EGENANDEL.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
@@ -336,7 +341,8 @@ class OrdinæreDagpengerTest {
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
                 INNVILGELSE_BARNETILLEGG.brevblokkId,
                 INNVILGELSE_NITTI_PROSENT_REGEL.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 INNVILGELSE_ARBEIDSTIDEN_DIN.brevblokkId,
                 INNVILGELSE_EGENANDEL.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
@@ -383,7 +389,8 @@ class OrdinæreDagpengerTest {
                 INNVILGELSE_DAGPENGEPERIODE_HVIS_TOM_DATO_DEL_2.brevblokkId,
                 INNVILGELSE_DAGPENGEPERIODE_HVIS_TOM_DATO_DEL_3.brevblokkId,
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 INNVILGELSE_ARBEIDSTIDEN_DIN.brevblokkId,
                 INNVILGELSE_EGENANDEL.brevblokkId,
                 INNVILGELSE_MELDEKORT_DEL_1.brevblokkId,
@@ -422,7 +429,8 @@ class OrdinæreDagpengerTest {
                 INNVILGELSE_DAGPENGEPERIODE_DEL_1.brevblokkId,
                 INNVILGELSE_DAGPENGEPERIODE_DEL_2.brevblokkId,
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 INNVILGELSE_ARBEIDSTIDEN_DIN.brevblokkId,
                 INNVILGELSE_GODKJENT_LOKAL_ELLER_DELTID_ARBEIDSSØKER_DEL_1.brevblokkId,
                 INNVILGELSE_GODKJENT_LOKAL_ELLER_DELTID_ARBEIDSSØKER_DEL_2.brevblokkId,
@@ -463,7 +471,8 @@ class OrdinæreDagpengerTest {
                 INNVILGELSE_DAGPENGEPERIODE_DEL_1.brevblokkId,
                 INNVILGELSE_DAGPENGEPERIODE_DEL_2.brevblokkId,
                 INNVILGELSE_SLIK_HAR_VI_BEREGNET_DAGPENGENE_DINE.brevblokkId,
-                INNVILGELSE_GRUNNLAG.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_1.brevblokkId,
+                INNVILGELSE_GRUNNLAG_DEL_2.brevblokkId,
                 INNVILGELSE_ARBEIDSTIDEN_DIN.brevblokkId,
                 INNVILGELSE_GODKJENT_LOKAL_ELLER_DELTID_ARBEIDSSØKER_DEL_1.brevblokkId,
                 INNVILGELSE_GODKJENT_LOKAL_ELLER_DELTID_ARBEIDSSØKER_DEL_2.brevblokkId,

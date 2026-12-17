@@ -54,6 +54,10 @@ class VernepliktTest {
                     automatiskBehandling = false,
                     opplysninger =
                         setOf(
+                            DagpengerOpplysning.OppfyllerKravetTilVerneplikt(
+                                true,
+                                listOf(Periode(true, Opprinnelse.NY)),
+                            ),
                             DagpengerOpplysning.BrukerHarValgtVernepliktsregler(
                                 true,
                                 listOf(Periode(true, Opprinnelse.NY)),

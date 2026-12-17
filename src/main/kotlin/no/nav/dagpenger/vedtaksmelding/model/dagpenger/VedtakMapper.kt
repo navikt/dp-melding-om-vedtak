@@ -102,6 +102,7 @@ class VedtakMapper(
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.ForeldrepengerDagsats(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.SvangerskapspengerDagsats(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.OppfyllerKravTilMinsteinntekt(behandlingsresultatData) }
+                this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.OppfyllerKravetTilVerneplikt(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.PeriodeSomGisVedVerneplikt(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.BrukerHarValgtVernepliktsregler(behandlingsresultatData) }
                 this.leggTilHvisVerdiFinnesPåVirkningsdato { DagpengerOpplysning.Egenandel(behandlingsresultatData) }

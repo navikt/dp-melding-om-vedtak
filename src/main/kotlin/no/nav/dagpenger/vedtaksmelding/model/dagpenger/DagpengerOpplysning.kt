@@ -854,6 +854,23 @@ sealed class DagpengerOpplysning<E : Enhet, V : Any>(
         )
     }
 
+    class OppfyllerKravetTilVerneplikt(
+        override val verdi: Boolean,
+        perioder: List<Periode<Boolean>>,
+    ) : Periodisert<Enhet.ENHETSLØS, Boolean>(verdi, perioder) {
+        companion object {
+            val opplysningTypeId: UUID = UUID.fromString("01948d43-e218-76f1-b29b-7e604241d98a")
+        }
+
+        override val opplysningTekstId = "opplysning.oppfyller-kravet-til-verneplikt"
+        override val enhet = Enhet.ENHETSLØS
+
+        constructor(behandlingsresultatData: BehandlingsresultatData) : this(
+            verdi = behandlingsresultatData.boolsk(opplysningTypeId),
+            perioder = behandlingsresultatData.perioderBoolsk(opplysningTypeId),
+        )
+    }
+
     class BrukerHarValgtVernepliktsregler(
         override val verdi: Boolean,
         perioder: List<Periode<Boolean>>,
