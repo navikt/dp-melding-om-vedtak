@@ -59,6 +59,9 @@ enum class AvslagBrevblokker(
     AVSLAG_MEDLEMSKAP_DEL_1(brevblokkId = "brev.blokk.avslag-medlemskap-del-1"),
     AVSLAG_MEDLEMSKAP_DEL_2(brevblokkId = "brev.blokk.avslag-medlemskap-del-2"),
 
+    AVSLAG_URIKTIGE_ELLER_MANGLENDE_OPPLYSNINGER_DEL_1(brevblokkId = "brev.blokk.avslag-uriktige-eller-manglende-opplysninger-del-1"),
+    AVSLAG_URIKTIGE_ELLER_MANGLENDE_OPPLYSNINGER_DEL_2(brevblokkId = "brev.blokk.avslag-uriktige-eller-manglende-opplysninger-del-2"),
+
     AVSLAG_PERMITTERT_DEL_1(brevblokkId = "brev.blokk.avslag-permittert-del-1"),
     AVSLAG_PERMITTERT_DEL_2(brevblokkId = "brev.blokk.avslag-permittert-del-2"),
 }

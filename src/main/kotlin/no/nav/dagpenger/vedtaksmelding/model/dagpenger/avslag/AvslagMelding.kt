@@ -38,6 +38,8 @@ import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_TAPT_ARBEIDSTID_PERMITTERT_FISK_DEL_3_SISTE_12_MND
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_TAPT_ARBEIDSTID_PERMITTERT_FISK_DEL_3_SISTE_36_MND
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_TAPT_ARBEIDSTID_PERMITTERT_FISK_DEL_3_SISTE_6_MND
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_URIKTIGE_ELLER_MANGLENDE_OPPLYSNINGER_DEL_1
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_URIKTIGE_ELLER_MANGLENDE_OPPLYSNINGER_DEL_2
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_UTDANNING
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_UTESTENGT
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_UTESTENGT_HJEMMEL
@@ -70,6 +72,8 @@ class AvslagMelding(
                 vedtak.finnOpplysning<DagpengerOpplysning.OppfyllerMedlemskap>(),
                 vedtak.finnOpplysning<DagpengerOpplysning.OppfyllerKravetTilPermittering>(),
                 vedtak.finnOpplysning<DagpengerOpplysning.OppfyllerKravetTilPermitteringFiskeindustri>(),
+                vedtak.finnOpplysning<DagpengerOpplysning.HarGittFullstendigeOgRiktigeOpplysninger>(),
+                vedtak.finnOpplysning<DagpengerOpplysning.HarGittAlleNødvendigeOpplysninger>(),
             ).any {
                 !it.verdi
             }
@@ -96,6 +100,7 @@ class AvslagMelding(
                 blokkerAvslagTaptArbeidsinntekt() +
                 blokkerAvslagTaptArbeidstid() +
                 blokkerAvslagMedlemskap() +
+                blokkerUriktigeEllerManglendeOpplysninger() +
                 blokkerAvslagUtestengt() +
                 blokkerAvslagUtdanning() +
                 blokkerAvslagReellArbeidssøker() +
@@ -220,6 +225,18 @@ class AvslagMelding(
                 AVSLAG_MEDLEMSKAP_DEL_1.brevblokkId,
                 AVSLAG_MEDLEMSKAP_DEL_2.brevblokkId,
             )
+        }
+
+    private fun blokkerUriktigeEllerManglendeOpplysninger(): List<String> =
+        if (vedtak.ikkeOppfylt<DagpengerOpplysning.HarGittFullstendigeOgRiktigeOpplysninger>() ||
+            vedtak.ikkeOppfylt<DagpengerOpplysning.HarGittAlleNødvendigeOpplysninger>()
+        ) {
+            listOf(
+                AVSLAG_URIKTIGE_ELLER_MANGLENDE_OPPLYSNINGER_DEL_1.brevblokkId,
+                AVSLAG_URIKTIGE_ELLER_MANGLENDE_OPPLYSNINGER_DEL_2.brevblokkId,
+            )
+        } else {
+            emptyList()
         }
 
     private fun blokkerAvslagPermittering(): List<String> =

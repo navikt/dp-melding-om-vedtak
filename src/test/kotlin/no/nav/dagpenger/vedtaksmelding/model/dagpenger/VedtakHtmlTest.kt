@@ -20,6 +20,8 @@ import no.nav.dagpenger.vedtaksmelding.model.dagpenger.Vedtaksmelding.FasteBrevb
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_INNLEDNING
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_MINSTEINNTEKT_DEL_1
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_MINSTEINNTEKT_DEL_2
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_URIKTIGE_ELLER_MANGLENDE_OPPLYSNINGER_DEL_1
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagBrevblokker.AVSLAG_URIKTIGE_ELLER_MANGLENDE_OPPLYSNINGER_DEL_2
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.avslag.AvslagMelding
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.endring.EndringBrevblokker.ENDRING_AV_BARNETILLEGGET
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.endring.EndringMelding
@@ -193,6 +195,56 @@ class VedtakHtmlTest {
     }
 
     @Test
+    fun `Html av avslag pga mangelende opplysninger`() {
+        runBlocking {
+            val alleBrevblokker = sanityKlient.hentBrevBlokker()
+            requireNotNull(alleBrevblokker) { "alleBrevblokker should not be null" }
+            val avslagMelding =
+                AvslagMelding(
+                    vedtak = hentVedtak("/json/avslag/avslag_mangler_opplysninger.json"),
+                    alleBrevblokker = alleBrevblokker,
+                )
+
+            avslagMelding.hentOpplysninger()
+            val brevBlokker = avslagMelding.hentBrevBlokker()
+            val htmlInnhold =
+                HtmlConverter.toHtml(
+                    brevBlokker = brevBlokker,
+                    opplysninger = avslagMelding.hentOpplysninger(),
+                    meldingOmVedtakData = meldingOmVedtakData,
+                    utvidetBeskrivelse =
+                        setOf(
+                            UtvidetBeskrivelse(
+                                behandlingId = UUIDv7.ny(),
+                                brevblokkId = AVSLAG_URIKTIGE_ELLER_MANGLENDE_OPPLYSNINGER_DEL_1.brevblokkId,
+                                tekst = "Fordi du ikke har sendt oss oppsigelse, avslår vi søknaden din.",
+                                sistEndretTidspunkt = LocalDateTime.now(),
+                                tittel = "Dette er en tittel",
+                            ),
+                        ),
+                )
+
+            htmlInnhold brevblokkRekkefølgeShouldBe
+                listOf(
+                    AVSLAG_INNLEDNING.brevblokkId,
+                    AVSLAG_URIKTIGE_ELLER_MANGLENDE_OPPLYSNINGER_DEL_1.brevblokkId,
+                    AVSLAG_URIKTIGE_ELLER_MANGLENDE_OPPLYSNINGER_DEL_2.brevblokkId,
+                    RETT_TIL_Å_KLAGE.brevBlokkId,
+                    RETT_TIL_INNSYN.brevBlokkId,
+                    PERSONOPPLYSNINGER.brevBlokkId,
+                    HJELP_FRA_ANDRE.brevBlokkId,
+                    VEILEDNING_FRA_NAV.brevBlokkId,
+                    SPØRSMÅL.brevBlokkId,
+                )
+
+            writeStringToFile(
+                filePath = "build/temp/avslag_mangler_opplysninger.html",
+                content = htmlInnhold,
+            )
+        }
+    }
+
+    @Test
     fun `Html av avslag minsteinntekt`() {
         runBlocking {
             val alleBrevblokker = sanityKlient.hentBrevBlokker()
@@ -242,14 +294,6 @@ class VedtakHtmlTest {
                 content = htmlInnhold,
             )
         }
-    }
-
-    private infix fun String.brevblokkRekkefølgeShouldBe(expectedOrder: List<String>) {
-        val document: Document = Jsoup.parse(this)
-        val elements: List<Element> = document.select("[data-brevblokk-id]")
-
-        val actualOrder = elements.map { it.attr("data-brevblokk-id") }
-        actualOrder shouldBe expectedOrder
     }
 
     @Test
@@ -1557,5 +1601,13 @@ class VedtakHtmlTest {
                 htmlInnhold,
             )
         }
+    }
+
+    private infix fun String.brevblokkRekkefølgeShouldBe(expectedOrder: List<String>) {
+        val document: Document = Jsoup.parse(this)
+        val elements: List<Element> = document.select("[data-brevblokk-id]")
+
+        val actualOrder = elements.map { it.attr("data-brevblokk-id") }
+        actualOrder shouldBe expectedOrder
     }
 }
