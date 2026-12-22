@@ -54,6 +54,7 @@ import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBr
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_ORDINÆR_FOM_TOM
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_PERMITTERT
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_PERMITTERT_FISK
+import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_PERMITTERT_FOM_TOM
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_SAMORDNET_FORELDREPENGER
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_SAMORDNET_GENERISK
 import no.nav.dagpenger.vedtaksmelding.model.dagpenger.innvilgelse.InnvilgelseBrevblokker.INNVILGELSE_SAMORDNET_OMSORGSPENGER
@@ -126,11 +127,21 @@ class GjenopptakMelding(
 
     private fun innledningBlokker(): List<String> =
         when {
-            erInnvilgetSomPermittert() ->
-                listOf(
-                    INNVILGELSE_PERMITTERT.brevblokkId,
-                    GJENOPPTAK_INNLEDNING_SAMME_PERIODE.brevblokkId,
-                )
+            erInnvilgetSomPermittert() -> {
+                when (vedtak.finnOpplysning("opplysning.siste-dag-med-rett")) {
+                    null ->
+                        listOf(
+                            INNVILGELSE_PERMITTERT.brevblokkId,
+                            GJENOPPTAK_INNLEDNING_SAMME_PERIODE.brevblokkId,
+                        )
+
+                    else ->
+                        listOf(
+                            INNVILGELSE_PERMITTERT_FOM_TOM.brevblokkId,
+                            GJENOPPTAK_INNLEDNING_SAMME_PERIODE.brevblokkId,
+                        )
+                }
+            }
 
             erInnvilgetSomPermittertIFiskeindustri() ->
                 listOf(
@@ -238,71 +249,73 @@ class GjenopptakMelding(
         }
 
     // TODO FISK: Blokker for permittering fisk må ha egne blokker pga egne tellere.
-    // Verneplikt kan bruke samme blokker som ordinær.
     private fun dagpengeperiodeBlokker(): List<String> =
-        when (vedtak.finnOpplysning("opplysning.siste-dag-med-rett")) {
-            null -> {
-                when {
-                    erInnvilgetSomPermittert() -> {
-                        val brevblokkIdDagpengeperiode =
-                            if (vedtak.finnOpplysning<DagpengerOpplysning.AntallStønadsdagerSomGjenstår>() != null) {
-                                GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_2.brevblokkId
-                            } else {
-                                GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_2_UTEN_FORBRUK.brevblokkId
-                            }
-                        if (vedtak.finnOpplysning<DagpengerOpplysning.AntallPermitteringsdagerSomGjenstår>() != null &&
-                            vedtak.finnOpplysning<DagpengerOpplysning.LovfestetFritaksperiodePermittering>() != null &&
-                            vedtak.finnOpplysning<DagpengerOpplysning.AntallDagerIEnUkePermittering>() != null
-                        ) {
-                            val gjenståendePermitteringsdager =
-                                vedtak.finnOpplysning<DagpengerOpplysning.AntallPermitteringsdagerSomGjenstår>()!!.verdi
-                            val lovfestetAntallDagerFritaksperiodePermittering =
-                                vedtak.finnOpplysning<DagpengerOpplysning.LovfestetFritaksperiodePermittering>()!!.verdi *
-                                    vedtak.finnOpplysning<DagpengerOpplysning.AntallDagerIEnUkePermittering>()!!.verdi
-                            val brevblokkIdPermitteringsperiode =
-                                if (gjenståendePermitteringsdager > 0 &&
-                                    gjenståendePermitteringsdager < lovfestetAntallDagerFritaksperiodePermittering
-                                ) {
-                                    GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_1_GJENSTÅENDE_PERM.brevblokkId
-                                } else {
-                                    GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_1.brevblokkId
-                                }
-                            listOf(
-                                brevblokkIdPermitteringsperiode,
-                                brevblokkIdDagpengeperiode,
-                                GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_3.brevblokkId,
-                            )
-                        } else {
-                            listOf(
-                                GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_1.brevblokkId,
-                                brevblokkIdDagpengeperiode,
-                                GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_3.brevblokkId,
-                            )
-                        }
+
+        when {
+            erInnvilgetSomPermittert() -> {
+                val brevblokkIdDagpengeperiode =
+                    if (vedtak.finnOpplysning<DagpengerOpplysning.AntallStønadsdagerSomGjenstår>() != null) {
+                        GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_2.brevblokkId
+                    } else {
+                        GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_2_UTEN_FORBRUK.brevblokkId
                     }
+                if (vedtak.finnOpplysning<DagpengerOpplysning.AntallPermitteringsdagerSomGjenstår>() != null &&
+                    vedtak.finnOpplysning<DagpengerOpplysning.LovfestetFritaksperiodePermittering>() != null &&
+                    vedtak.finnOpplysning<DagpengerOpplysning.AntallDagerIEnUkePermittering>() != null
+                ) {
+                    val gjenståendePermitteringsdager =
+                        vedtak.finnOpplysning<DagpengerOpplysning.AntallPermitteringsdagerSomGjenstår>()!!.verdi
+                    val lovfestetAntallDagerFritaksperiodePermittering =
+                        vedtak.finnOpplysning<DagpengerOpplysning.LovfestetFritaksperiodePermittering>()!!.verdi *
+                            vedtak.finnOpplysning<DagpengerOpplysning.AntallDagerIEnUkePermittering>()!!.verdi
+                    val brevblokkIdPermitteringsperiode =
+                        if (gjenståendePermitteringsdager > 0 &&
+                            gjenståendePermitteringsdager < lovfestetAntallDagerFritaksperiodePermittering
+                        ) {
+                            GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_1_GJENSTÅENDE_PERM.brevblokkId
+                        } else {
+                            GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_1.brevblokkId
+                        }
+                    listOf(
+                        brevblokkIdPermitteringsperiode,
+                        brevblokkIdDagpengeperiode,
+                        GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_3.brevblokkId,
+                    )
+                } else {
+                    listOf(
+                        GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_1.brevblokkId,
+                        brevblokkIdDagpengeperiode,
+                        GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_DEL_3.brevblokkId,
+                    )
+                }
+            }
 
-                    erInnvilgetSomPermittertIFiskeindustri() ->
-                        listOf(
-                            GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_FISK_DEL_1.brevblokkId,
-                            GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_FISK_DEL_2.brevblokkId,
-                            GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_FISK_DEL_3.brevblokkId,
-                        )
+            erInnvilgetSomPermittertIFiskeindustri() ->
+                listOf(
+                    GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_FISK_DEL_1.brevblokkId,
+                    GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_FISK_DEL_2.brevblokkId,
+                    GJENOPPTAK_DAGPENGEPERIODE_PERMITTERT_FISK_DEL_3.brevblokkId,
+                )
 
-                    else ->
+            else -> {
+                when (vedtak.finnOpplysning("opplysning.siste-dag-med-rett")) {
+                    null -> {
                         if (vedtak.finnOpplysning<DagpengerOpplysning.AntallStønadsdagerSomGjenstår>() != null) {
                             listOf(GJENOPPTAK_DAGPENGEPERIODE.brevblokkId)
                         } else {
                             listOf(GJENOPPTAK_DAGPENGEPERIODE_UTEN_FORBRUK.brevblokkId)
                         }
+                    }
+
+                    else -> {
+                        listOf(
+                            GJENOPPTAK_DAGPENGEPERIODE_HVIS_TOM_DATO_DEL_1.brevblokkId,
+                            GJENOPPTAK_DAGPENGEPERIODE_HVIS_TOM_DATO_DEL_2.brevblokkId,
+                            GJENOPPTAK_DAGPENGEPERIODE_HVIS_TOM_DATO_DEL_3.brevblokkId,
+                        )
+                    }
                 }
             }
-
-            else ->
-                listOf(
-                    GJENOPPTAK_DAGPENGEPERIODE_HVIS_TOM_DATO_DEL_1.brevblokkId,
-                    GJENOPPTAK_DAGPENGEPERIODE_HVIS_TOM_DATO_DEL_2.brevblokkId,
-                    GJENOPPTAK_DAGPENGEPERIODE_HVIS_TOM_DATO_DEL_3.brevblokkId,
-                )
         }
 
     private fun reberegningBlokker(): List<String> =

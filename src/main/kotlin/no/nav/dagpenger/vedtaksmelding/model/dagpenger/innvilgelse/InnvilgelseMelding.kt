@@ -212,7 +212,12 @@ class InnvilgelseMelding(
     private fun innledningBlokker(): List<String> =
         when {
             erInnvilgetSomPermittertIFiskeindustri() -> listOf(INNVILGELSE_PERMITTERT_FISK.brevblokkId)
-            erInnvilgetSomPermittert() -> listOf(INNVILGELSE_PERMITTERT.brevblokkId)
+            erInnvilgetSomPermittert() -> {
+                when (vedtak.finnOpplysning("opplysning.siste-dag-med-rett")) {
+                    null -> listOf(INNVILGELSE_PERMITTERT.brevblokkId)
+                    else -> listOf(InnvilgelseBrevblokker.INNVILGELSE_PERMITTERT_FOM_TOM.brevblokkId)
+                }
+            }
             else -> {
                 when (vedtak.finnOpplysning("opplysning.siste-dag-med-rett")) {
                     null -> listOf(INNVILGELSE_ORDINÆR.brevblokkId)
